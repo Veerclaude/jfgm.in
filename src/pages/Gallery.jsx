@@ -18,12 +18,6 @@ export default function Gallery() {
         events, and student activities. Click any card to view it in full size.
       </p>
 
-      <div className="placeholder-note">
-        <strong>Photograph Replacement Note:</strong> Representative illustrations are currently
-        displayed as structured placeholders. Replace files in <code>src/assets/</code> and entries
-        in <code>src/data/galleryData.js</code> with verified college photographs.
-      </div>
-
       <GalleryGrid />
     </InnerPageLayout>
   );

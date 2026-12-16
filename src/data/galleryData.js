@@ -1,8 +1,29 @@
-import heroCampus1 from '../assets/hero-campus-1.svg';
-import heroCampus2 from '../assets/hero-campus-2.svg';
-import heroCampus3 from '../assets/hero-campus-3.svg';
-import galleryEvent from '../assets/gallery-event.svg';
-import gallerySports from '../assets/gallery-sports.svg';
+import campusGateReal from '../assets/campus-gate-real.jpg';
+import heroCampusReal from '../assets/hero-campus-real.jpg';
+import heroStudentsReal from '../assets/hero-students-real.jpg';
+import heroClassroomReal from '../assets/hero-classroom-real.jpg';
+import heroStudyReal from '../assets/hero-study-real.jpg';
+import heroLabReal from '../assets/hero-lab-real.jpg';
+import heroLibraryReal from '../assets/hero-library-real.jpg';
+import galleryCulturalReal from '../assets/gallery-cultural-real.jpg';
+import galleryOrientationReal from '../assets/gallery-orientation-real.jpg';
+import galleryCampusSportsReal from '../assets/gallery-campus-sports-real.jpg';
+import chemLab1 from '../assets/chem-lab-1.jpg';
+import chemLab2 from '../assets/chem-lab-2.jpg';
+import chemLab4 from '../assets/chem-lab-4.jpg';
+import botanyLab1 from '../assets/botany-lab-1.jpg';
+import botanyLab2 from '../assets/botany-lab-2.jpg';
+import botanyLab3 from '../assets/botany-lab-3.jpg';
+import zoologyLab1 from '../assets/zoology-lab-1.jpg';
+import physicsLab1 from '../assets/physics-lab-1.jpg';
+import physicsLab2 from '../assets/physics-lab-2.jpg';
+import physicsLab3 from '../assets/physics-lab-3.jpg';
+import computerLab1 from '../assets/computer-lab-1.jpg';
+import computerLab2 from '../assets/computer-lab-2.jpg';
+import classroom1 from '../assets/classroom-1.jpg';
+import classroom2 from '../assets/classroom-2.jpg';
+import classroom3 from '../assets/classroom-3.jpg';
+import classroom4 from '../assets/classroom-4.jpg';
 
 /**
  * Representative placeholder gallery items.
@@ -11,17 +32,45 @@ import gallerySports from '../assets/gallery-sports.svg';
 export const HERO_SLIDES = [
   {
     id: 'slide-1',
-    image: heroCampus1,
-    badge: 'Representative Campus Illustration — Replace with Official Photo',
+    image: heroCampusReal,
+    badge: null,
     eyebrow: 'Welcome to',
     title: 'Jamuna Devi Phool Kunwari Balika Mahavidyalaya',
     subtitle: 'Umesh Nagar, Gram Chak Hanuman, Unnao, Uttar Pradesh – 209869',
     caption: "Empowering Women Through Higher Education | Affiliated to C.S.J.M. University, Kanpur",
   },
   {
+    id: 'slide-students',
+    image: heroStudentsReal,
+    badge: null,
+    eyebrow: 'Student Community',
+    title: 'Jamuna Devi Phool Kunwari Balika Mahavidyalaya',
+    subtitle: 'Umesh Nagar, Gram Chak Hanuman, Unnao, Uttar Pradesh – 209869',
+    caption: 'Empowering Women Through Higher Education | Affiliated to C.S.J.M. University, Kanpur',
+  },
+  {
+    id: 'slide-classroom',
+    image: heroClassroomReal,
+    badge: null,
+    eyebrow: 'Classroom Learning',
+    title: 'Jamuna Devi Phool Kunwari Balika Mahavidyalaya',
+    subtitle: 'Umesh Nagar, Gram Chak Hanuman, Unnao, Uttar Pradesh – 209869',
+    caption: 'Focused Classroom Instruction & Disciplined Study Environment | C.S.J.M. University, Kanpur',
+  },
+  {
+    id: 'slide-study',
+    image: heroStudyReal,
+    badge: null,
+    eyebrow: 'Academic Environment',
+    title: 'Jamuna Devi Phool Kunwari Balika Mahavidyalaya',
+    subtitle: 'Umesh Nagar, Gram Chak Hanuman, Unnao, Uttar Pradesh – 209869',
+    caption: 'Attentive Classroom Study & Assessment Environment | Affiliated to C.S.J.M. University, Kanpur',
+  },
+  {
     id: 'slide-2',
-    image: heroCampus2,
-    badge: 'Representative Library Illustration — Replace with Official Photo',
+    image: heroLibraryReal,
+    objectPosition: 'center 18%',
+    badge: null,
     eyebrow: 'Academic Resources',
     title: 'Dedicated Library & Focused Learning Environment',
     subtitle: 'Supporting curriculum study, reference work, and student academic growth',
@@ -29,8 +78,8 @@ export const HERO_SLIDES = [
   },
   {
     id: 'slide-3',
-    image: heroCampus3,
-    badge: 'Representative Lab Illustration — Replace with Official Photo',
+    image: heroLabReal,
+    badge: null,
     eyebrow: 'Practical Learning',
     title: 'Science Laboratories & Guided Instruction',
     subtitle: 'Curriculum-aligned practical work under university academic standards',
@@ -41,56 +90,224 @@ export const HERO_SLIDES = [
 export const GALLERY_ITEMS = [
   {
     id: 'gal-1',
-    title: 'Main Institutional Building [Campus Photo Placeholder]',
+    title: 'Main Campus Entrance & Academic Building',
     category: 'Campus',
-    date: '[Date — To Be Updated]',
+    date: 'Verified Campus View',
     description:
-      'Representative illustration of the college campus facade. Replace with high-resolution photograph of the college building.',
-    image: heroCampus1,
+      'Main entrance gate, institutional nameplate, courtyard, and academic building at Umesh Nagar, Gram Chak Hanuman, Unnao.',
+    image: campusGateReal,
   },
   {
     id: 'gal-2',
-    title: 'Central Library & Reading Room [Photo Placeholder]',
+    title: 'Focused Academic & Reference Study',
     category: 'Academic',
-    date: '[Date — To Be Updated]',
+    date: 'June 2025',
     description:
-      'Representative view of library and study resources. Replace with verified college library photograph.',
-    image: heroCampus2,
+      'Students engaged in curriculum study and reference preparation in a calm, disciplined academic space.',
+    image: heroLibraryReal,
   },
   {
     id: 'gal-3',
-    title: 'Science Practical Laboratory [Photo Placeholder]',
+    title: 'Science Practical Laboratory',
     category: 'Academic',
-    date: '[Date — To Be Updated]',
+    date: 'June 2025',
     description:
-      'Representative science laboratory showcase. Replace with actual student lab photograph.',
-    image: heroCampus3,
+      'Students conducting guided practical sessions in the college science laboratory under faculty supervision.',
+    image: heroLabReal,
+  },
+  {
+    id: 'gal-study',
+    title: 'Classroom Study & Written Practice',
+    category: 'Academic',
+    date: 'June 2025',
+    description:
+      'Girl students engaged in quiet classroom writing and academic assessment inside a well-lit lecture room.',
+    image: heroStudyReal,
   },
   {
     id: 'gal-4',
-    title: 'Annual Academic & Cultural Programme [Event Photo Placeholder]',
+    title: 'Annual Academic & Cultural Programme',
     category: 'Cultural',
-    date: '[Date — To Be Updated]',
+    date: 'Academic Session',
     description:
-      'Representative auditorium and cultural stage illustration. Replace with verified Saraswati Vandana / cultural function photograph.',
-    image: galleryEvent,
+      'Students alongside the college academic information and student merit board at Jamuna Devi Phool Kunwari Balika Mahavidyalaya campus.',
+    image: galleryCulturalReal,
   },
   {
     id: 'gal-5',
-    title: 'Institutional Seminar & Orientation [Event Photo Placeholder]',
+    title: 'Institutional Seminar & Orientation',
     category: 'Events',
-    date: '[Date — To Be Updated]',
+    date: 'Academic Session',
     description:
-      'Representative academic seminar hall placeholder. Replace with orientation or workshop photograph.',
-    image: galleryEvent,
+      'Students and faculty gathered at the college campus during an academic orientation and student interaction session.',
+    image: galleryOrientationReal,
   },
   {
     id: 'gal-6',
-    title: 'Campus Ground & Sports Activities [Photo Placeholder]',
+    title: 'Campus Ground & Student Activities',
     category: 'Events',
-    date: '[Date — To Be Updated]',
+    date: 'Academic Session',
     description:
-      'Representative campus courtyard & athletics ground. Replace with annual sports day photograph.',
-    image: gallerySports,
+      'Students and faculty gathered at the college courtyard and grounds during campus activities.',
+    image: galleryCampusSportsReal,
+  },
+  {
+    id: 'fac-chem-1',
+    title: 'Chemistry Lab — Reagent & Apparatus Demonstration',
+    category: 'Academic',
+    date: 'Facilities • Chemistry Lab',
+    description:
+      'Faculty guiding a student with chemical reagents and laboratory apparatus at the Chemistry Lab bench.',
+    image: chemLab1,
+    objectPosition: 'center 20%',
+  },
+  {
+    id: 'fac-chem-2',
+    title: 'Chemistry Lab — Chemical Reagent Instruction',
+    category: 'Academic',
+    date: 'Facilities • Chemistry Lab',
+    description:
+      'Hands-on reagent bottle inspection and practical guidance in the Chemistry Laboratory.',
+    image: chemLab2,
+    objectPosition: 'center 20%',
+  },
+  {
+    id: 'fac-chem-4',
+    title: 'Chemistry Lab — Chemical Storage & Preparation',
+    category: 'Academic',
+    date: 'Facilities • Chemistry Lab',
+    description:
+      'Faculty demonstrating organized chemical storage and laboratory preparation procedures.',
+    image: chemLab4,
+    objectPosition: 'center 20%',
+  },
+  {
+    id: 'fac-botany-1',
+    title: 'Botany Lab — Compound Microscopes & Workstations',
+    category: 'Academic',
+    date: 'Facilities • Botany Lab',
+    description:
+      'Rows of compound microscopes and practical workstations inside the Botany Laboratory.',
+    image: botanyLab1,
+  },
+  {
+    id: 'fac-botany-2',
+    title: 'Botany Lab — Microscopy & Specimen Benches',
+    category: 'Academic',
+    date: 'Facilities • Botany Lab',
+    description:
+      'Botany practical benches equipped for microscopy, specimen observation, and slide work.',
+    image: botanyLab2,
+  },
+  {
+    id: 'fac-botany-3',
+    title: 'Botany Lab — Practical Observation Setup',
+    category: 'Academic',
+    date: 'Facilities • Botany Lab',
+    description:
+      'Microscope stations and laboratory water sinks arranged for undergraduate botany practicals.',
+    image: botanyLab3,
+  },
+  {
+    id: 'fac-zoology-1',
+    title: 'Zoology Lab — Dissection Trays & Microscopy',
+    category: 'Academic',
+    date: 'Facilities • Zoology Lab',
+    description:
+      'Faculty and laboratory staff inside the Zoology Laboratory equipped with dissection trays and microscopes.',
+    image: zoologyLab1,
+    objectPosition: 'center 20%',
+  },
+  {
+    id: 'fac-physics-1',
+    title: 'Physics Lab — Battery Eliminator & Stopwatch Timer',
+    category: 'Academic',
+    date: 'Facilities • Physics Lab',
+    description:
+      'Battery eliminator, meter, and laboratory stopwatch timer arranged on the Physics workbench.',
+    image: physicsLab1,
+  },
+  {
+    id: 'fac-physics-2',
+    title: 'Physics Lab — Analog Voltmeter (0–3 V)',
+    category: 'Academic',
+    date: 'Facilities • Physics Lab',
+    description:
+      'Analog voltmeter apparatus used in undergraduate electrical and circuit practical experiments.',
+    image: physicsLab2,
+  },
+  {
+    id: 'fac-physics-3',
+    title: 'Physics Lab — Meter Bridge & Circuit Setup',
+    category: 'Academic',
+    date: 'Facilities • Physics Lab',
+    description:
+      'Meter bridge, battery eliminator, and timer setup on the Physics Laboratory bench.',
+    image: physicsLab3,
+  },
+  {
+    id: 'fac-computer-1',
+    title: 'Computer Lab — Faculty & Technical Support',
+    category: 'Academic',
+    date: 'Facilities • Computer Lab',
+    description:
+      'Faculty and technical support team inside the college Computer Laboratory.',
+    image: computerLab1,
+    objectPosition: 'center 18%',
+  },
+  {
+    id: 'fac-computer-2',
+    title: 'Computer Lab — Desktop Workstation Setup',
+    category: 'Academic',
+    date: 'Facilities • Computer Lab',
+    description:
+      'Desktop computer workstation and instructional whiteboard inside the Computer Laboratory.',
+    image: computerLab2,
+    objectPosition: 'center 25%',
+  },
+  {
+    id: 'fac-classroom-main',
+    title: 'Classrooms — Academic Session',
+    category: 'Campus',
+    date: 'Facilities • Classrooms',
+    description:
+      'Students attending an academic classroom session at Jamuna Devi Phool Kunwari Balika Mahavidyalaya.',
+    image: heroClassroomReal,
+  },
+  {
+    id: 'fac-classroom-1',
+    title: 'Classrooms — Interactive Learning Session',
+    category: 'Campus',
+    date: 'Facilities • Classrooms',
+    description:
+      'Girl students listening attentively during classroom instruction.',
+    image: classroom1,
+  },
+  {
+    id: 'fac-classroom-2',
+    title: 'Classrooms — Well-Ventilated Lecture Hall',
+    category: 'Campus',
+    date: 'Facilities • Classrooms',
+    description:
+      'Spacious, well-illuminated lecture hall with students seated at classroom desks.',
+    image: classroom2,
+  },
+  {
+    id: 'fac-classroom-3',
+    title: 'Classrooms — Written Practice & Notes',
+    category: 'Campus',
+    date: 'Facilities • Classrooms',
+    description:
+      'Students writing class notes and practical assignments during coursework.',
+    image: classroom3,
+  },
+  {
+    id: 'fac-classroom-4',
+    title: 'Classrooms — Guided Academic Seating',
+    category: 'Campus',
+    date: 'Facilities • Classrooms',
+    description:
+      'Students working through classroom assignments in an organized lecture hall.',
+    image: classroom4,
   },
 ];

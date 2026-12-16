@@ -101,7 +101,7 @@ export function NaacPage() {
             </tr>
             <tr>
               <th scope="row">AISHE Registration Reference</th>
-              <td><span className="placeholder-tag">{COLLEGE_INFO.aisheCode}</span></td>
+              <td><strong>{COLLEGE_INFO.aisheCode}</strong></td>
             </tr>
             <tr>
               <th scope="row">UGC 2(f) / 12(B) Recognition</th>

@@ -21,10 +21,10 @@ export const COLLEGE_INFO = {
     universityHindi: 'छत्रपति शाहू जी महाराज विश्वविद्यालय, कानपुर',
     verificationNote:
       'Affiliated to Chhatrapati Shahu Ji Maharaj University, Kanpur (verify affiliation order & college code before publishing).',
-    collegeCodePlaceholder: '[College Code — Verify with Official CSJMU Affiliation Letter]',
+    collegeCodePlaceholder: '99',
   },
   establishedYear: '2023',
-  aisheCode: '[AISHE Code — To Be Updated]',
+  aisheCode: 'C-70189',
   ugcStatus: '[UGC 2(f) / 12(B) Recognition Status — To Be Verified & Updated]',
   naacGrade: '[NAAC Accreditation Status / Grade — To Be Verified & Updated]',
   contact: {
@@ -32,7 +32,7 @@ export const COLLEGE_INFO = {
     phoneOffice: '6386507660',
     emailOfficial: 'jfgmahavidyalay@gmail.com',
     emailPrincipal: '[Principal Office Email — To Be Updated]',
-    officeHours: '[Office Hours — e.g., Monday to Saturday, Working Hours To Be Confirmed]',
+    officeHours: 'Monday to Saturday, 10:00 AM to 05:00 PM',
     mapQuery: 'Gram Chak Hanuman, Ganjmuradabad, Unnao, Uttar Pradesh 209869',
   },
   principal: {

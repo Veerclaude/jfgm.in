@@ -12,11 +12,11 @@
 .desktop-nav-list {
   list-style: none;
   margin: 0;
-  padding: 6px 0;
+  padding: 2px 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .desktop-nav-item {
@@ -29,11 +29,11 @@
   display: inline-block;
   color: var(--color-white);
   font-family: var(--font-sans);
-  font-size: 0.89rem;
+  font-size: 0.86rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  padding: 11px 9px 8px 9px;
+  padding: 6px 8px 5px 8px;
   white-space: nowrap;
   border-bottom: 2px solid transparent;
   transition: color var(--transition-fast), border-color var(--transition-fast);

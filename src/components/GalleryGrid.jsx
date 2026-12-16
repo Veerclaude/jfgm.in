@@ -62,7 +62,12 @@ export default function GalleryGrid({ limit = null }) {
               onClick={() => setLightboxIndex(idx)}
               aria-label={`View ${item.title}`}
             >
-              <img src={item.image} alt={item.title} className="gallery-card__img" />
+              <img
+                src={item.image}
+                alt={item.title}
+                className="gallery-card__img"
+                style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+              />
               <span className="gallery-card__zoom">
                 <ZoomIn size={16} aria-hidden="true" />
               </span>

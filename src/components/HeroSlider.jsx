@@ -49,34 +49,13 @@ export default function HeroSlider() {
               src={slide.image}
               alt={slide.title}
               className="hero-slide__img"
+              style={slide.objectPosition ? { objectPosition: slide.objectPosition } : undefined}
             />
           </div>
         ))}
 
-        {/* Traditional Maroon Scrim Overlay Box */}
-        <div className="hero-overlay">
-          <div className="container">
-            <div className="hero-caption-box">
-              <span className="hero-caption-box__eyebrow">{activeSlide.eyebrow}</span>
-              <h2 className="hero-caption-box__title">{activeSlide.title}</h2>
-              <p className="hero-caption-box__subtitle">{activeSlide.subtitle}</p>
-              <p className="hero-caption-box__desc">{activeSlide.caption}</p>
-
-              <div className="hero-caption-box__actions">
-                <Link to="/about" className="btn btn--gold">
-                  <span>{lang === 'hi' ? 'महाविद्यालय देखें' : 'Explore College'}</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-                <Link to="/admission/enquiry" className="btn btn--outline-white">
-                  <span>{lang === 'hi' ? 'प्रवेश पूछताछ' : 'Admission Enquiry'}</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Representative Placeholder Tag */}
-        <span className="hero-placeholder-badge">{activeSlide.badge}</span>
+        {/* Representative Placeholder Tag (only shown when slide still uses an illustration placeholder) */}
+        {activeSlide.badge && <span className="hero-placeholder-badge">{activeSlide.badge}</span>}
 
         {/* Navigation Arrows */}
         <button
@@ -95,32 +74,56 @@ export default function HeroSlider() {
         >
           <ChevronRight size={24} aria-hidden="true" />
         </button>
+      </div>
 
-        {/* Bottom Controls: Dots + Pause Toggle */}
-        <div className="hero-controls">
-          <div className="hero-dots" role="tablist" aria-label="Choose slide">
-            {HERO_SLIDES.map((slide, index) => (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={index === currentIndex}
-                aria-label={`Slide ${index + 1}: ${slide.title}`}
-                className={`hero-dot ${index === currentIndex ? 'is-active' : ''}`}
-                onClick={() => setCurrentIndex(index)}
-              />
-            ))}
+      {/* Institutional Caption Band Below Photo (Keeps Campus Photograph Unobstructed) */}
+      <div className="hero-caption-band">
+        <div className="container hero-caption-band__inner">
+          <div className="hero-caption-box">
+            <span className="hero-caption-box__eyebrow">{activeSlide.eyebrow}</span>
+            <h2 className="hero-caption-box__title">{activeSlide.title}</h2>
+            <p className="hero-caption-box__subtitle">{activeSlide.subtitle}</p>
+            <p className="hero-caption-box__desc">{activeSlide.caption}</p>
           </div>
 
-          <button
-            type="button"
-            className="hero-pause-btn"
-            onClick={() => setIsPaused((prev) => !prev)}
-            aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
-          >
-            {isPaused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-            <span>{isPaused ? 'Play' : 'Pause'}</span>
-          </button>
+          <div className="hero-caption-band__side">
+            <div className="hero-caption-box__actions">
+              <Link to="/about" className="btn btn--gold">
+                <span>{lang === 'hi' ? 'महाविद्यालय देखें' : 'Explore College'}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link to="/admission/enquiry" className="btn btn--outline-white">
+                <span>{lang === 'hi' ? 'प्रवेश पूछताछ' : 'Admission Enquiry'}</span>
+              </Link>
+            </div>
+
+            {/* Slide Controls: Dots + Pause Toggle */}
+            <div className="hero-controls">
+              <div className="hero-dots" role="tablist" aria-label="Choose slide">
+                {HERO_SLIDES.map((slide, index) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === currentIndex}
+                    aria-label={`Slide ${index + 1}: ${slide.title}`}
+                    className={`hero-dot ${index === currentIndex ? 'is-active' : ''}`}
+                    onClick={() => setCurrentIndex(index)}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="hero-pause-btn"
+                onClick={() => setIsPaused((prev) => !prev)}
+                aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
+              >
+                {isPaused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+                <span>{isPaused ? 'Play' : 'Pause'}</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

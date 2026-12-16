@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import InnerPageLayout from '../components/InnerPageLayout';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { COLLEGE_INFO } from '../data/collegeData';
-import campusPhoto from '../assets/hero-campus-1.svg';
+import campusPhoto from '../assets/about-campus-real.jpg';
 
 export function CollegeProfilePage() {
   useDocumentMeta('College Profile');
@@ -23,20 +23,14 @@ export function CollegeProfilePage() {
         Chhatrapati Shahu Ji Maharaj University, Kanpur.
       </p>
 
-      <div className="placeholder-note">
-        <strong>Editorial Verification Notice:</strong> Institutional fields labeled as placeholders
-        below (such as college code and UGC/NAAC status) must
-        be verified and updated with official documents before final public launch.
-      </div>
-
       <figure style={{ margin: '0 0 22px 0', border: '1px solid #dddddd', padding: 6 }}>
         <img
           src={campusPhoto}
-          alt="Representative campus building view of Jamuna Devi Phool Kunwari Balika Mahavidyalaya"
-          style={{ width: '100%', maxHeight: 300, objectFit: 'cover' }}
+          alt="Students and faculty at Jamuna Devi Phool Kunwari Balika Mahavidyalaya campus, Unnao"
+          style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 2 }}
         />
-        <figcaption style={{ fontSize: '0.8rem', color: '#555555', paddingTop: 6, textAlign: 'center' }}>
-          Representative Campus Banner — Replace with official campus photograph
+        <figcaption style={{ fontSize: '0.82rem', color: '#555555', paddingTop: 6, textAlign: 'center' }}>
+          Students &amp; Faculty at Campus — Jamuna Devi Phool Kunwari Balika Mahavidyalaya, Unnao
         </figcaption>
       </figure>
 
@@ -66,7 +60,7 @@ export function CollegeProfilePage() {
             </tr>
             <tr>
               <th scope="row">University College Code</th>
-              <td><span className="placeholder-tag">{COLLEGE_INFO.affiliation.collegeCodePlaceholder}</span></td>
+              <td><strong>{COLLEGE_INFO.affiliation.collegeCodePlaceholder}</strong></td>
             </tr>
             <tr>
               <th scope="row">Establishment Year</th>
@@ -74,7 +68,7 @@ export function CollegeProfilePage() {
             </tr>
             <tr>
               <th scope="row">AISHE Code</th>
-              <td><span className="placeholder-tag">{COLLEGE_INFO.aisheCode}</span></td>
+              <td><strong>{COLLEGE_INFO.aisheCode}</strong></td>
             </tr>
             <tr>
               <th scope="row">UGC Recognition Status</th>

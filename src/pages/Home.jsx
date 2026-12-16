@@ -26,7 +26,7 @@ import {
   FACILITIES_OVERVIEW,
   IMPORTANT_PORTALS,
 } from '../data/collegeData';
-import campusPhoto from '../assets/hero-campus-1.svg';
+import campusPhoto from '../assets/campus-gate-real.jpg';
 import principalPlaceholder from '../assets/principal-placeholder.svg';
 import directorPlaceholder from '../assets/director-placeholder.svg';
 import managerPlaceholder from '../assets/manager-placeholder.svg';
@@ -103,10 +103,10 @@ export default function Home() {
               <figure className="welcome-photo-frame">
                 <img
                   src={campusPhoto}
-                  alt="Representative illustration of Jamuna Devi Phool Kunwari Balika Mahavidyalaya campus"
+                  alt="Main campus entrance and academic building of Jamuna Devi Phool Kunwari Balika Mahavidyalaya, Unnao"
                 />
                 <figcaption>
-                  Representative Campus View — Replace with verified campus photograph
+                  Main Campus Entrance &mdash; Jamuna Devi Phool Kunwari Balika Mahavidyalaya, Unnao
                 </figcaption>
               </figure>
             </div>
@@ -424,7 +424,7 @@ export default function Home() {
                   <Clock size={18} aria-hidden="true" />
                   <div>
                     <strong>Office Timing</strong>
-                    <span className="placeholder-tag">{COLLEGE_INFO.contact.officeHours}</span>
+                    <span>{COLLEGE_INFO.contact.officeHours}</span>
                   </div>
                 </li>
               </ul>
