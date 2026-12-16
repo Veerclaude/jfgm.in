@@ -7,7 +7,7 @@
 
 .hero-slider__viewport {
   position: relative;
-  height: clamp(290px, 51vh, 555px);
+  height: clamp(380px, 62vh, 650px);
   overflow: hidden;
   background-color: #1f0008;
 }

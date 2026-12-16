@@ -21,11 +21,6 @@ export default function History() {
         wider Unnao region of Uttar Pradesh.
       </p>
 
-      <div className="placeholder-note">
-        <strong>Verification Note:</strong> Exact founding date, society registration details, and
-        first affiliation approval dates should be inserted below from official institutional records.
-      </div>
-
       <p>
         For many families in rural and semi-urban parts of Unnao district, continuing higher studies
         after intermediate schooling requires a safe, well-managed local campus. Established at
@@ -33,7 +28,7 @@ export default function History() {
         undergraduate education affiliated to {COLLEGE_INFO.affiliation.universityEnglish}.
       </p>
 
-      <h3>Key Institutional Milestones (Editable Timeline)</h3>
+      <h3>Key Institutional Milestones</h3>
       <div className="data-table-wrap">
         <table className="data-table">
           <thead>
@@ -51,17 +46,13 @@ export default function History() {
               </td>
             </tr>
             <tr>
-              <td><span className="placeholder-tag">[Affiliation Year — Verify]</span></td>
-              <td>
-                Grant of affiliation by Chhatrapati Shahu Ji Maharaj University, Kanpur. [Add
-                official university letter reference number]
-              </td>
+              <td><strong>2023–24</strong></td>
+              <td>Affiliation with Chhatrapati Shahu Ji Maharaj University, Kanpur.</td>
             </tr>
             <tr>
-              <td><span className="placeholder-tag">[Infrastructure Milestone — Verify]</span></td>
+              <td><strong>2023–24</strong></td>
               <td>
-                Development of classrooms, central library, and science practical facilities for
-                undergraduate instruction.
+                Development of classrooms, central library, and science practical facilities.
               </td>
             </tr>
           </tbody>

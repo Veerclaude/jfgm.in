@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   CalendarDays,
+  ExternalLink,
   FlaskConical,
   Mail,
   Search,
@@ -41,21 +42,14 @@ export function CoursesPage() {
         academic framework prescribed by Chhatrapati Shahu Ji Maharaj University, Kanpur.
       </p>
 
-      <div className="placeholder-note">
-        <strong>Verification Rule:</strong> Only verified or university-referenced program names
-        should appear on the published site. Confirm exact sanctioned subject groups, medium of
-        instruction, and seat capacities against official CSJMU affiliation letters before admission
-        launches.
-      </div>
-
       <div className="data-table-wrap">
         <table className="data-table">
           <thead>
             <tr>
               <th>Programme</th>
               <th>Duration</th>
-              <th>Subject Combinations / Notes</th>
-              <th>Affiliation Check</th>
+              <th>Subjects / Combinations</th>
+              <th>Affiliation</th>
             </tr>
           </thead>
           <tbody>
@@ -75,6 +69,45 @@ export function CoursesPage() {
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="academic-box" style={{ marginTop: 22, marginBottom: 20 }}>
+        <p style={{ margin: '0 0 12px', fontSize: '0.93rem' }}>
+          <strong>CSJMU NEP-2020 Note:</strong> Under CSJMU&rsquo;s NEP-2020 framework,
+          undergraduate programmes support a <strong>4-year Honours</strong> pathway with a{' '}
+          <strong>3-year Bachelor&rsquo;s degree</strong> exit option. BCA and BBA follow a 3-year
+          structure as referenced in CSJMU&rsquo;s January 2026 notification.
+        </p>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          <a
+            href="https://csjmu.ac.in/syllabus/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--outline-maroon btn--sm"
+          >
+            <span>CSJMU Affiliated College Syllabus</span>
+            <ExternalLink size={14} aria-hidden="true" />
+          </a>
+          <a
+            href="https://csjmu.ac.in/nep-2020/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--outline-maroon btn--sm"
+          >
+            <span>CSJMU NEP-2020 Guidelines</span>
+            <ExternalLink size={14} aria-hidden="true" />
+          </a>
+          <a
+            href="https://csjmu.ac.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--outline-maroon btn--sm"
+          >
+            <span>CSJMU Programmes Offered</span>
+            <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       <p>

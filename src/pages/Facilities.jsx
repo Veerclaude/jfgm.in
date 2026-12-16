@@ -6,6 +6,7 @@ import classroom2 from '../assets/classroom-2.jpg';
 import classroom3 from '../assets/classroom-3.jpg';
 import classroom4 from '../assets/classroom-4.jpg';
 import heroLibraryReal from '../assets/hero-library-real.jpg';
+import librarySurveillanceRoom from '../assets/library-surveillance-room.jpg';
 import heroLabReal from '../assets/hero-lab-real.jpg';
 import chemLab1 from '../assets/chem-lab-1.jpg';
 import chemLab2 from '../assets/chem-lab-2.jpg';
@@ -20,6 +21,8 @@ import physicsLab3 from '../assets/physics-lab-3.jpg';
 import computerLab1 from '../assets/computer-lab-1.jpg';
 import computerLab2 from '../assets/computer-lab-2.jpg';
 import galleryCampusSportsReal from '../assets/gallery-campus-sports-real.jpg';
+import sportsYoga1 from '../assets/sports-yoga-1.jpg';
+import sportsYoga2 from '../assets/sports-yoga-2.jpg';
 
 function LabPhotoGrid({ title, photos, imageHeight = 240, imageFit = 'cover' }) {
   return (
@@ -100,6 +103,17 @@ export function LibraryPage() {
         />
         <figcaption style={{ fontSize: '0.82rem', color: '#555555', paddingTop: 6, textAlign: 'center' }}>
           Academic Study &amp; Reading Space — Jamuna Devi Phool Kunwari Balika Mahavidyalaya
+        </figcaption>
+      </figure>
+
+      <figure style={{ margin: '0 0 20px 0', border: '1px solid #dddddd', padding: 6 }}>
+        <img
+          src={librarySurveillanceRoom}
+          alt="Digital monitoring and campus surveillance room at Jamuna Devi Phool Kunwari Balika Mahavidyalaya"
+          style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 2 }}
+        />
+        <figcaption style={{ fontSize: '0.82rem', color: '#555555', paddingTop: 6, textAlign: 'center' }}>
+          Digital Monitoring &amp; Campus Surveillance Desk &mdash; Jamuna Devi Phool Kunwari Balika Mahavidyalaya
         </figcaption>
       </figure>
 
@@ -394,6 +408,55 @@ export function SportsPage() {
           Campus Ground &amp; Student Activities &mdash; Jamuna Devi Phool Kunwari Balika Mahavidyalaya
         </figcaption>
       </figure>
+
+      <h3>Yoga &amp; Physical Wellness Sessions</h3>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gap: 16,
+          margin: '10px 0 22px 0',
+        }}
+      >
+        {[
+          {
+            src: sportsYoga1,
+            alt: 'Students practicing Pranayama and Yoga under instructor guidance at the college campus',
+            caption: 'Guided Yoga & Pranayama Session',
+          },
+          {
+            src: sportsYoga2,
+            alt: 'Students participating in meditation and Yoga posture practice at the college campus',
+            caption: 'Student Yoga & Meditation Practice',
+          },
+        ].map((item, idx) => (
+          <figure
+            key={idx}
+            style={{
+              margin: 0,
+              border: '1px solid #dddddd',
+              padding: 6,
+              backgroundColor: '#ffffff',
+            }}
+          >
+            <img
+              src={item.src}
+              alt={item.alt}
+              style={{
+                width: '100%',
+                height: 'auto',
+                display: 'block',
+                borderRadius: 2,
+              }}
+            />
+            <figcaption
+              style={{ fontSize: '0.82rem', color: '#555555', paddingTop: 6, textAlign: 'center' }}
+            >
+              {item.caption} &mdash; Jamuna Devi Phool Kunwari Balika Mahavidyalaya
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </InnerPageLayout>
   );
 }

@@ -72,11 +72,11 @@ export function CollegeProfilePage() {
             </tr>
             <tr>
               <th scope="row">UGC Recognition Status</th>
-              <td><span className="placeholder-tag">{COLLEGE_INFO.ugcStatus}</span></td>
+              <td><strong>{COLLEGE_INFO.ugcStatus}</strong></td>
             </tr>
             <tr>
               <th scope="row">NAAC Status</th>
-              <td><span className="placeholder-tag">{COLLEGE_INFO.naacGrade}</span></td>
+              <td><strong>{COLLEGE_INFO.naacGrade}</strong></td>
             </tr>
           </tbody>
         </table>
@@ -139,10 +139,14 @@ export function ManagementPage() {
   useDocumentMeta('Management');
 
   const trustees = [
-    { role: 'President / Chairperson', name: '[Name — To Be Updated]', remarks: '[Designation & Term — Placeholder]' },
-    { role: 'Manager / Secretary', name: '[Name — To Be Updated]', remarks: '[Designation & Term — Placeholder]' },
-    { role: 'Treasurer', name: '[Name — To Be Updated]', remarks: '[Designation & Term — Placeholder]' },
-    { role: 'Management Committee Members', name: '[Member Names — To Be Updated]', remarks: '[Verify from Society Registration Record]' },
+    { role: 'President / Chairperson', name: 'Mr. Umashankar (Director)', remarks: 'Director & Chairperson' },
+    { role: 'Manager / Secretary', name: 'Mr. Neeraj Kumar Tripathi', remarks: 'Manager & Secretary' },
+    { role: 'Treasurer', name: 'Dr. Alok Kumar (Principal)', remarks: 'Principal & Treasurer' },
+    {
+      role: 'Management Committee Members',
+      name: 'Mr. Neeraj Kumar Tripathi, Mr. Jitendra Kumar',
+      remarks: 'Management Committee',
+    },
   ];
 
   return (
@@ -160,25 +164,20 @@ export function ManagementPage() {
         society/management committee committed to promoting women&apos;s higher education in Unnao.
       </p>
 
-      <div className="placeholder-note">
-        <strong>Placeholder Notice:</strong> Society registration number, founding trustee names,
-        and current office bearers have not been invented and are marked for verified official entry.
-      </div>
-
       <div className="data-table-wrap">
         <table className="data-table">
           <thead>
             <tr>
               <th>Office / Role</th>
               <th>Name</th>
-              <th>Verification / Remarks</th>
+              <th>Designation / Remarks</th>
             </tr>
           </thead>
           <tbody>
             {trustees.map((row) => (
               <tr key={row.role}>
                 <td><strong>{row.role}</strong></td>
-                <td><span className="placeholder-tag">{row.name}</span></td>
+                <td><strong>{row.name}</strong></td>
                 <td>{row.remarks}</td>
               </tr>
             ))}

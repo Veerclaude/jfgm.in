@@ -27,7 +27,7 @@ import {
   IMPORTANT_PORTALS,
 } from '../data/collegeData';
 import campusPhoto from '../assets/campus-gate-real.jpg';
-import principalPlaceholder from '../assets/principal-placeholder.svg';
+import principalPhoto from '../assets/principal-photo.jpg';
 import directorPlaceholder from '../assets/director-placeholder.svg';
 import managerPlaceholder from '../assets/manager-placeholder.svg';
 import './Home.css';
@@ -114,28 +114,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 1. Manager's Message */}
-      <LeadershipMessageSection
-        id="manager-heading"
-        eyebrow="FROM THE DESK OF MANAGER"
-        title={lang === 'hi' ? 'प्रबंधक का संदेश' : "Manager's Message"}
-        tinted
-        photoSrc={managerPlaceholder}
-        photoAlt="Manager photograph placeholder"
-        person={COLLEGE_INFO.manager}
-        readMorePath="/administration/manager-message"
-      />
-
-      {/* 2. Director's Message */}
+      {/* 1. Director's Message */}
       <LeadershipMessageSection
         id="director-heading"
         eyebrow="FROM THE DESK OF DIRECTOR"
         title={lang === 'hi' ? 'निदेशक का संदेश' : "Director's Message"}
-        tinted={false}
+        tinted
         photoSrc={directorPlaceholder}
         photoAlt="Director photograph placeholder"
         person={COLLEGE_INFO.director}
         readMorePath="/administration/director-message"
+      />
+
+      {/* 2. Manager's Message */}
+      <LeadershipMessageSection
+        id="manager-heading"
+        eyebrow="FROM THE DESK OF MANAGER"
+        title={lang === 'hi' ? 'प्रबंधक का संदेश' : "Manager's Message"}
+        tinted={false}
+        photoSrc={managerPlaceholder}
+        photoAlt="Manager photograph placeholder"
+        person={COLLEGE_INFO.manager}
+        readMorePath="/administration/manager-message"
       />
 
       {/* 3. Principal's Message */}
@@ -153,10 +153,11 @@ export default function Home() {
           <div className="principal-card academic-box academic-box--gold-top">
             <div className="principal-card__photo">
               <img
-                src={principalPlaceholder}
-                alt="Principal photograph placeholder"
+                src={principalPhoto}
+                alt={`Portrait of ${COLLEGE_INFO.principal.name}, Principal`}
                 width="260"
                 height="303"
+                style={{ objectFit: 'cover', objectPosition: 'center top' }}
               />
               <div className="principal-card__identity">
                 <p className="principal-name">{COLLEGE_INFO.principal.name}</p>
@@ -238,12 +239,6 @@ export default function Home() {
             <h2 id="programs-heading" className="section-heading__title">
               {lang === 'hi' ? 'प्रस्तावित पाठ्यक्रम' : 'Academic Programs'}
             </h2>
-          </div>
-
-          <div className="placeholder-note">
-            <strong>Verification Note:</strong> Only CSJMU-referenced affiliation details are shown below.
-            Exact approved streams, subject combinations, and sanctioned seat intakes must be verified against
-            official Chhatrapati Shahu Ji Maharaj University affiliation orders prior to admission cycles.
           </div>
 
           <div className="programs-grid">

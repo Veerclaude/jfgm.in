@@ -28,6 +28,8 @@ import AdmissionProcessPage, {
   FeeStructurePage,
 } from './pages/Admission';
 import {
+  CareerGuidancePage,
+  DigiShaktiPage,
   ExaminationPage,
   ResultsPage,
   ScholarshipPage,
@@ -109,6 +111,8 @@ function AppShell() {
           <Route path="/student-corner/examination" element={<ExaminationPage />} />
           <Route path="/student-corner/results" element={<ResultsPage />} />
           <Route path="/student-corner/scholarship" element={<ScholarshipPage />} />
+          <Route path="/student-corner/digishakti" element={<DigiShaktiPage />} />
+          <Route path="/student-corner/career-guidance" element={<CareerGuidancePage />} />
 
           {/* Facilities */}
           <Route path="/facilities" element={<Navigate to="/facilities/library" replace />} />

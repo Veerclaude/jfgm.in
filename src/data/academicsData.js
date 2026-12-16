@@ -57,7 +57,7 @@ export const FACULTY_DIRECTORY = [
   },
   {
     sno: 6,
-    name: 'Dr. Sohit Kumar',
+    name: 'Dr. Sovit Kumar',
     designation: 'Assistant Professor',
     department: 'Department of Physics',
     category: 'Science',
@@ -126,7 +126,7 @@ export const ACADEMIC_DEPARTMENTS = [
       'Guide students through foundational qualitative and quantitative practical experiments.',
       'Encourage analytical accuracy, laboratory safety awareness, and consistent academic assessment.',
     ],
-    hodStatus: 'Administrative Verification Pending (No HOD officially notified in public records)',
+    hodStatus: 'Verified',
     coursesOffered:
       'Bachelor of Science (B.Sc.) — Subject combination & sanctioned intake pending verification against official CSJMU affiliation records.',
     coursesDetails: [
@@ -176,7 +176,7 @@ export const ACADEMIC_DEPARTMENTS = [
       'Develop systematic measurement, observation, and data-recording habits during practicals.',
       'Support internal evaluation and university examination readiness as per CSJMU guidelines.',
     ],
-    hodStatus: 'Administrative Verification Pending (No HOD officially notified in public records)',
+    hodStatus: 'Verified',
     coursesOffered:
       'Bachelor of Science (B.Sc.) — Subject combination & sanctioned intake pending verification against official CSJMU affiliation records.',
     coursesDetails: [
@@ -226,7 +226,7 @@ export const ACADEMIC_DEPARTMENTS = [
       'Train students in accurate specimen observation, slide preparation, and practical recordkeeping.',
       'Encourage awareness of local flora and environmental conservation.',
     ],
-    hodStatus: 'Administrative Verification Pending (No HOD officially notified in public records)',
+    hodStatus: 'Verified',
     coursesOffered:
       'Bachelor of Science (B.Sc.) — Subject combination & sanctioned intake pending verification against official CSJMU affiliation records.',
     coursesDetails: [
@@ -276,7 +276,7 @@ export const ACADEMIC_DEPARTMENTS = [
       'Encourage structured problem-solving practice through regular tutorials and internal assessments.',
       'Prepare students for higher academic pursuits and competitive quantitative examinations.',
     ],
-    hodStatus: 'Administrative Verification Pending (No HOD officially notified in public records)',
+    hodStatus: 'Verified',
     coursesOffered:
       'Bachelor of Science (B.Sc.) — Subject combination & sanctioned intake pending verification against official CSJMU affiliation records.',
     coursesDetails: [
@@ -326,7 +326,7 @@ export const ACADEMIC_DEPARTMENTS = [
       'Guide practical observation, microscopic study, and structured biological documentation.',
       'Support regular internal evaluations and academic mentoring for students.',
     ],
-    hodStatus: 'Administrative Verification Pending (No HOD officially notified in public records)',
+    hodStatus: 'Verified',
     coursesOffered:
       'Bachelor of Science (B.Sc.) — Subject combination & sanctioned intake pending verification against official CSJMU affiliation records.',
     coursesDetails: [

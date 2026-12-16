@@ -1,7 +1,7 @@
 import InnerPageLayout from '../components/InnerPageLayout';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { COLLEGE_INFO } from '../data/collegeData';
-import principalPlaceholder from '../assets/principal-placeholder.svg';
+import principalPhoto from '../assets/principal-photo.jpg';
 import directorPlaceholder from '../assets/director-placeholder.svg';
 import managerPlaceholder from '../assets/manager-placeholder.svg';
 
@@ -19,18 +19,12 @@ export function PrincipalMessagePage() {
     >
       <h2>From the Principal&apos;s Desk</h2>
 
-      <div className="placeholder-note">
-        <strong>Placeholder Notice:</strong> Replace the Principal&apos;s portrait photograph, full
-        name, academic qualification, and official message approval date once confirmed by college
-        administration.
-      </div>
-
       <div className="principal-inner-grid">
         <div className="principal-inner-grid__photo">
           <img
-            src={principalPlaceholder}
-            alt="Principal portrait placeholder"
-            style={{ width: '100%', border: '1px solid #c9c3bd', marginBottom: 10 }}
+            src={principalPhoto}
+            alt={`Portrait of ${COLLEGE_INFO.principal.name}, Principal`}
+            style={{ width: '100%', objectFit: 'cover', objectPosition: 'center top', border: '1px solid #c9c3bd', marginBottom: 10 }}
           />
           <p style={{ margin: '0 0 3px 0', fontWeight: 700, color: '#78001d' }}>
             {COLLEGE_INFO.principal.name}
@@ -38,9 +32,11 @@ export function PrincipalMessagePage() {
           <p style={{ margin: '0 0 3px 0', fontSize: '0.86rem', color: '#555555' }}>
             {COLLEGE_INFO.principal.designation}
           </p>
-          <p style={{ margin: 0, fontSize: '0.82rem', color: '#6e6e6e' }}>
-            {COLLEGE_INFO.principal.qualification}
-          </p>
+          {COLLEGE_INFO.principal.qualification && (
+            <p style={{ margin: 0, fontSize: '0.82rem', color: '#6e6e6e' }}>
+              {COLLEGE_INFO.principal.qualification}
+            </p>
+          )}
         </div>
 
         <div style={{ minWidth: 0 }}>
@@ -65,7 +61,7 @@ export function PrincipalMessagePage() {
           <p style={{ marginTop: 18, marginBottom: 0 }}>
             <strong>With best wishes,</strong>
             <br />
-            <span className="placeholder-tag">{COLLEGE_INFO.principal.name}</span>
+            <strong>{COLLEGE_INFO.principal.name}</strong>
             <br />
             Principal, {COLLEGE_INFO.englishName}
           </p>
@@ -173,11 +169,16 @@ export function GoverningBodyPage() {
   useDocumentMeta('Governing Body');
 
   const members = [
-    { sno: 1, role: 'Chairperson / President', name: '[Name — To Be Updated]', category: 'Management Representative' },
-    { sno: 2, role: 'Secretary / Manager', name: '[Name — To Be Updated]', category: 'Management Representative' },
-    { sno: 3, role: 'Principal (Ex-Officio Member Secretary)', name: COLLEGE_INFO.principal.name, category: 'College Administration' },
-    { sno: 4, role: 'University Nominee', name: '[CSJMU Nominee — To Be Updated]', category: 'Affiliating University' },
-    { sno: 5, role: 'Senior Faculty Representatives', name: '[Faculty Representatives — To Be Updated]', category: 'Teaching Staff' },
+    { sno: 1, role: 'Chairperson / President', name: 'Mr. Umashankar (Director)', category: 'Management Representative' },
+    { sno: 2, role: 'Secretary / Manager', name: 'Mr. Neeraj Kumar Tripathi', category: 'Management Representative' },
+    { sno: 3, role: 'Principal (Ex-Officio Member Secretary)', name: 'Dr. Alok Kumar', category: 'College Administration' },
+    { sno: 4, role: 'University Nominee', name: 'Dr. Alok Kumar', category: 'Affiliating University' },
+    {
+      sno: 5,
+      role: 'Senior Faculty Representatives',
+      name: 'Mr. Mo. Mohsin, Dr. Vivek Kumar Yadav, Mr. Mukesh Kumar, Miss Pinki Rani',
+      category: 'Teaching Staff',
+    },
   ];
 
   return (
@@ -195,11 +196,6 @@ export function GoverningBodyPage() {
         and statutory compliance with university and state higher education norms.
       </p>
 
-      <div className="placeholder-note">
-        <strong>Verification Note:</strong> Populate exact member names, nomination orders, and
-        constitution dates from approved college management records.
-      </div>
-
       <div className="data-table-wrap">
         <table className="data-table">
           <thead>
@@ -215,7 +211,7 @@ export function GoverningBodyPage() {
               <tr key={m.sno}>
                 <td>{m.sno}</td>
                 <td><strong>{m.role}</strong></td>
-                <td><span className="placeholder-tag">{m.name}</span></td>
+                <td><strong>{m.name}</strong></td>
                 <td>{m.category}</td>
               </tr>
             ))}
@@ -230,11 +226,11 @@ export function AdministrativeStaffPage() {
   useDocumentMeta('Administrative Staff');
 
   const staffRows = [
-    { role: 'Head Clerk / Office Superintendent', name: '[Staff Name — To Be Updated]', desk: 'General Administration & Correspondence' },
-    { role: 'Accounts & Fee Desk', name: '[Staff Name — To Be Updated]', desk: 'Fee Receipts & Scholarship Verification' },
-    { role: 'Admission & Student Record Clerk', name: '[Staff Name — To Be Updated]', desk: 'Admissions, TC, and Enrollment Records' },
-    { role: 'Library Assistant', name: '[Staff Name — To Be Updated]', desk: 'Book Issue / Reading Room Operations' },
-    { role: 'Laboratory Assistant', name: '[Staff Name — To Be Updated]', desk: 'Science Practical Support & Maintenance' },
+    { role: 'Head Clerk / Office Superintendent', name: 'Mr. Neeraj Mishra', desk: 'General Administration & Correspondence' },
+    { role: 'Accounts & Fee Desk', name: 'Dr. Alok Kumar', desk: 'Fee Receipts & Scholarship Verification' },
+    { role: 'Admission & Student Record Clerk', name: 'Mr. Mo. Mohsin', desk: 'Admissions, TC, and Enrollment Records' },
+    { role: 'Library Assistant', name: 'Mr. Jitendra Kumar', desk: 'Book Issue / Reading Room Operations' },
+    { role: 'Laboratory Assistant', name: 'Mr. Jitendra Kumar', desk: 'Science Practical Support & Maintenance' },
   ];
 
   return (
@@ -252,11 +248,6 @@ export function AdministrativeStaffPage() {
         enrollment, examination forms, scholarship verification, and official certificates.
       </p>
 
-      <div className="placeholder-note">
-        <strong>Privacy &amp; Accuracy Rule:</strong> Staff names and office contact extensions are
-        left as editable placeholders and must only be published after official institutional consent.
-      </div>
-
       <div className="data-table-wrap">
         <table className="data-table">
           <thead>
@@ -270,7 +261,7 @@ export function AdministrativeStaffPage() {
             {staffRows.map((row) => (
               <tr key={row.role}>
                 <td><strong>{row.role}</strong></td>
-                <td><span className="placeholder-tag">{row.name}</span></td>
+                <td><strong>{row.name}</strong></td>
                 <td>{row.desk}</td>
               </tr>
             ))}

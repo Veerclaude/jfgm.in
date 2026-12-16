@@ -6,8 +6,11 @@ import heroStudyReal from '../assets/hero-study-real.jpg';
 import heroLabReal from '../assets/hero-lab-real.jpg';
 import heroLibraryReal from '../assets/hero-library-real.jpg';
 import galleryCulturalReal from '../assets/gallery-cultural-real.jpg';
+import galleryCulturalFelicitation1 from '../assets/gallery-cultural-felicitation-1.jpg';
+import galleryCulturalFelicitation2 from '../assets/gallery-cultural-felicitation-2.jpg';
 import galleryOrientationReal from '../assets/gallery-orientation-real.jpg';
 import galleryCampusSportsReal from '../assets/gallery-campus-sports-real.jpg';
+import galleryIndependenceDay2025 from '../assets/gallery-independence-day-2025.jpg';
 import chemLab1 from '../assets/chem-lab-1.jpg';
 import chemLab2 from '../assets/chem-lab-2.jpg';
 import chemLab4 from '../assets/chem-lab-4.jpg';
@@ -24,6 +27,14 @@ import classroom1 from '../assets/classroom-1.jpg';
 import classroom2 from '../assets/classroom-2.jpg';
 import classroom3 from '../assets/classroom-3.jpg';
 import classroom4 from '../assets/classroom-4.jpg';
+import sportsYoga1 from '../assets/sports-yoga-1.jpg';
+import sportsYoga2 from '../assets/sports-yoga-2.jpg';
+import librarySurveillanceRoom from '../assets/library-surveillance-room.jpg';
+import digishakti1 from '../assets/digishakti-1.jpg';
+import digishakti2 from '../assets/digishakti-2.jpg';
+import digishakti3 from '../assets/digishakti-3.jpg';
+import digishakti4 from '../assets/digishakti-4.jpg';
+import digishakti5 from '../assets/digishakti-5.jpg';
 
 /**
  * Representative placeholder gallery items.
@@ -85,6 +96,16 @@ export const HERO_SLIDES = [
     subtitle: 'Curriculum-aligned practical work under university academic standards',
     caption: 'Fostering scientific inquiry, discipline, and holistic student development',
   },
+  {
+    id: 'slide-digishakti',
+    image: digishakti2,
+    objectPosition: 'center 25%',
+    badge: null,
+    eyebrow: 'Student Empowerment',
+    title: 'DigiShakti Free Tablet Distribution Programme',
+    subtitle: 'Swami Vivekananda Yuva Sashaktikaran Yojana — Government of Uttar Pradesh',
+    caption: 'Supporting digital learning and academic empowerment for girl students',
+  },
 ];
 
 export const GALLERY_ITEMS = [
@@ -134,6 +155,24 @@ export const GALLERY_ITEMS = [
     image: galleryCulturalReal,
   },
   {
+    id: 'gal-cultural-felicitation-1',
+    title: 'Teachers’ Day & Cultural Felicitation Ceremony',
+    category: 'Cultural',
+    date: 'Academic Session',
+    description:
+      'Students and faculty members celebrating a cultural felicitation programme at Jamuna Devi Phool Kunwari Balika Mahavidyalaya.',
+    image: galleryCulturalFelicitation1,
+  },
+  {
+    id: 'gal-cultural-felicitation-2',
+    title: 'Faculty Honour & Student Felicitation Moment',
+    category: 'Cultural',
+    date: 'Academic Session',
+    description:
+      'Students honouring faculty members with garlands during the college cultural and Teacher’s Day celebration.',
+    image: galleryCulturalFelicitation2,
+  },
+  {
     id: 'gal-5',
     title: 'Institutional Seminar & Orientation',
     category: 'Events',
@@ -141,6 +180,15 @@ export const GALLERY_ITEMS = [
     description:
       'Students and faculty gathered at the college campus during an academic orientation and student interaction session.',
     image: galleryOrientationReal,
+  },
+  {
+    id: 'gal-independence-day-2025',
+    title: 'Independence Day Celebration (15 August)',
+    category: 'Events',
+    date: '15 August 2025',
+    description:
+      'Independence Day flag hoisting and Maa Saraswati Vandana ceremony at Jamuna Devi Phool Kunwari Balika Mahavidyalaya campus.',
+    image: galleryIndependenceDay2025,
   },
   {
     id: 'gal-6',
@@ -309,5 +357,77 @@ export const GALLERY_ITEMS = [
     description:
       'Students working through classroom assignments in an organized lecture hall.',
     image: classroom4,
+  },
+  {
+    id: 'fac-sports-yoga-1',
+    title: 'Sports & Yoga — Guided Pranayama Session',
+    category: 'Events',
+    date: 'Facilities • Sports & Yoga',
+    description:
+      'Students practicing guided Pranayama and Yoga exercises at Jamuna Devi Phool Kunwari Balika Mahavidyalaya.',
+    image: sportsYoga1,
+  },
+  {
+    id: 'fac-sports-yoga-2',
+    title: 'Sports & Yoga — Meditation & Wellness Practice',
+    category: 'Events',
+    date: 'Facilities • Sports & Yoga',
+    description:
+      'Students participating in meditation and Yoga posture training on campus.',
+    image: sportsYoga2,
+  },
+  {
+    id: 'fac-library-surveillance',
+    title: 'Library & Campus Surveillance Monitoring Desk',
+    category: 'Campus',
+    date: 'Facilities • Library & Monitoring',
+    description:
+      'Central digital monitoring and campus surveillance control room overseeing classrooms and laboratories.',
+    image: librarySurveillanceRoom,
+  },
+  {
+    id: 'digishakti-1',
+    title: 'DigiShakti Free Tablet Distribution — Stage & Guests',
+    category: 'Events',
+    date: 'Student Corner • DigiShakti',
+    description:
+      'Dignitaries and faculty members on stage during the DigiShakti Free Tablet Distribution Programme.',
+    image: digishakti1,
+  },
+  {
+    id: 'digishakti-2',
+    title: 'DigiShakti Yojana — Girl Students Receiving Tablets',
+    category: 'Events',
+    date: 'Student Corner • DigiShakti',
+    description:
+      'Girl students receiving free tablets under the UP Government DigiShakti scheme at the college.',
+    image: digishakti2,
+  },
+  {
+    id: 'digishakti-3',
+    title: 'DigiShakti Yojana — Beneficiary Students Group Photo',
+    category: 'Events',
+    date: 'Student Corner • DigiShakti',
+    description:
+      'Undergraduate girl students holding their newly distributed tablets under DigiShakti Yojana.',
+    image: digishakti3,
+  },
+  {
+    id: 'digishakti-4',
+    title: 'DigiShakti Distribution Ceremony — Student Gathering',
+    category: 'Events',
+    date: 'Student Corner • DigiShakti',
+    description:
+      'Students attending the DigiShakti Free Tablet Distribution Ceremony in the college campus.',
+    image: digishakti4,
+  },
+  {
+    id: 'digishakti-5',
+    title: 'DigiShakti Free Tablet Distribution — Inaugural Session',
+    category: 'Events',
+    date: 'Student Corner • DigiShakti',
+    description:
+      'Inaugural address and tablet distribution ceremony under Swami Vivekananda Yuva Sashaktikaran Yojana.',
+    image: digishakti5,
   },
 ];

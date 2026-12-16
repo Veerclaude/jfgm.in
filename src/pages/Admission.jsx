@@ -106,11 +106,6 @@ export function EligibilityPage() {
         Department of Higher Education, Uttar Pradesh regulations.
       </p>
 
-      <div className="placeholder-note">
-        <strong>Verification Note:</strong> Minimum percentage thresholds, category relaxations, and
-        approved subject prerequisites must be verified against the latest CSJMU admission brochure.
-      </div>
-
       <div className="data-table-wrap">
         <table className="data-table">
           <thead>
@@ -139,11 +134,11 @@ export function FeeStructurePage() {
   useDocumentMeta('Fee Structure');
 
   const feeHeads = [
-    { head: 'Admission & Registration Fee', amount: '[Amount ₹ — Verify from College Office]', frequency: 'One-time / Annual' },
-    { head: 'Tuition Fee', amount: '[Amount ₹ — Verify from College Office]', frequency: 'Annual / Semester' },
-    { head: 'University Examination & Enrollment Fee', amount: '[As Fixed by CSJMU Kanpur]', frequency: 'Per University Norms' },
-    { head: 'Laboratory / Practical Fee (where applicable)', amount: '[Amount ₹ — Verify from College Office]', frequency: 'Annual / Semester' },
-    { head: 'Library & Identity Card Fee', amount: '[Amount ₹ — Verify from College Office]', frequency: 'Annual' },
+    { head: 'Admission & Registration Fee', amount: 'Connect with College Office (Call / Email)', frequency: 'One-time / Annual' },
+    { head: 'Tuition Fee', amount: 'Connect with College Office (Call / Email)', frequency: 'Annual / Semester' },
+    { head: 'University Examination & Enrollment Fee', amount: 'As Fixed by CSJMU Kanpur', frequency: 'Per University Norms' },
+    { head: 'Laboratory / Practical Fee (where applicable)', amount: 'Connect with College Office (Call / Email)', frequency: 'Annual / Semester' },
+    { head: 'Library & Identity Card Fee', amount: 'Connect with College Office (Call / Email)', frequency: 'Annual' },
   ];
 
   return (
@@ -155,17 +150,11 @@ export function FeeStructurePage() {
         { label: 'Fee Structure' },
       ]}
     >
-      <h2>Fee Structure (Editable Office Schedule)</h2>
+      <h2>Fee Structure</h2>
       <p className="inner-lead">
         Official tuition and college fees are collected strictly against authorized college fee
         receipts at the Accounts Counter.
       </p>
-
-      <div className="placeholder-note">
-        <strong>Accuracy Notice:</strong> Exact fee amounts are intentionally marked as editable
-        placeholders rather than guessed. Update this table with the approved fee schedule signed by
-        the Principal / Management.
-      </div>
 
       <div className="data-table-wrap">
         <table className="data-table">
@@ -180,12 +169,33 @@ export function FeeStructurePage() {
             {feeHeads.map((row) => (
               <tr key={row.head}>
                 <td><strong>{row.head}</strong></td>
-                <td><span className="placeholder-tag">{row.amount}</span></td>
+                <td>{row.amount}</td>
                 <td>{row.frequency}</td>
               </tr>
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div
+        className="academic-box"
+        style={{ marginTop: 20, borderLeft: '4px solid #78001d', backgroundColor: '#fdf8f3' }}
+      >
+        <h3 style={{ marginTop: 0, color: '#78001d' }}>Fee Enquiry Contact</h3>
+        <p style={{ margin: '0 0 12px', fontSize: '0.94rem' }}>
+          For exact programme-wise fee details and payment schedule, please connect with the
+          College Office ({COLLEGE_INFO.contact.officeHours}):
+        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          <a href={`tel:${COLLEGE_INFO.contact.phonePrimary}`} className="btn btn--primary">
+            <Phone size={15} aria-hidden="true" />
+            <span>Call: {COLLEGE_INFO.contact.phonePrimary}</span>
+          </a>
+          <a href={`mailto:${COLLEGE_INFO.contact.emailOfficial}`} className="btn btn--outline-maroon">
+            <Mail size={15} aria-hidden="true" />
+            <span>Email: {COLLEGE_INFO.contact.emailOfficial}</span>
+          </a>
+        </div>
       </div>
     </InnerPageLayout>
   );
