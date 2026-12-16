@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="Representative Campus Building Illustration">
+  <rect width="1200" height="500" fill="#e9e3da"/>
+  <!-- Sky & Subtle Academic Horizon -->
+  <rect width="1200" height="340" fill="#dbe3eb"/>
+  <rect y="340" width="1200" height="160" fill="#4f6f46"/>
+  <rect y="365" width="1200" height="24" fill="#c9bfa9"/>
+  <rect y="389" width="1200" height="111" fill="#5e7f52"/>
+
+  <!-- Main Campus Building Elevation -->
+  <rect x="190" y="140" width="820" height="225" fill="#f7f2e8" stroke="#c8bcab" stroke-width="2"/>
+  <rect x="175" y="130" width="850" height="16" fill="#78001d"/>
+  <rect x="175" y="146" width="850" height="5" fill="#e8b82e"/>
+
+  <!-- Center Portico -->
+  <rect x="465" y="95" width="270" height="270" fill="#fffaf0" stroke="#b9ab97" stroke-width="2"/>
+  <polygon points="450,95 600,45 750,95" fill="#78001d" stroke="#600019" stroke-width="2"/>
+  <polygon points="472,91 600,52 728,91" fill="#600019"/>
+  <line x1="450" y1="95" x2="750" y2="95" stroke="#e8b82e" stroke-width="4"/>
+
+  <!-- Portico Pillars -->
+  <rect x="485" y="110" width="20" height="255" fill="#e8dfd1" stroke="#c8bcab"/>
+  <rect x="545" y="110" width="20" height="255" fill="#e8dfd1" stroke="#c8bcab"/>
+  <rect x="635" y="110" width="20" height="255" fill="#e8dfd1" stroke="#c8bcab"/>
+  <rect x="695" y="110" width="20" height="255" fill="#e8dfd1" stroke="#c8bcab"/>
+
+  <!-- Entrance Arch -->
+  <path d="M570,365 L570,255 A30,30 0 0,1 630,255 L630,365 Z" fill="#600019"/>
+  <rect x="550" y="365" width="100" height="10" fill="#d9cfc0"/>
+  <rect x="540" y="375" width="120" height="10" fill="#c9bfa9"/>
+
+  <!-- Windows Left Wing -->
+  <g fill="#5b6f82" stroke="#78001d" stroke-width="2">
+    <rect x="225" y="175" width="46" height="62"/>
+    <rect x="295" y="175" width="46" height="62"/>
+    <rect x="365" y="175" width="46" height="62"/>
+    <rect x="225" y="265" width="46" height="62"/>
+    <rect x="295" y="265" width="46" height="62"/>
+    <rect x="365" y="265" width="46" height="62"/>
+    <!-- Windows Right Wing -->
+    <rect x="789" y="175" width="46" height="62"/>
+    <rect x="859" y="175" width="46" height="62"/>
+    <rect x="929" y="175" width="46" height="62"/>
+    <rect x="789" y="265" width="46" height="62"/>
+    <rect x="859" y="265" width="46" height="62"/>
+    <rect x="929" y="265" width="46" height="62"/>
+  </g>
+
+  <!-- Campus Trees -->
+  <g>
+    <rect x="115" y="275" width="16" height="90" fill="#6c4f3d"/>
+    <circle cx="123" cy="245" r="48" fill="#3f6a39"/>
+    <circle cx="95" cy="265" r="32" fill="#4b7b44"/>
+    <rect x="1070" y="275" width="16" height="90" fill="#6c4f3d"/>
+    <circle cx="1078" cy="245" r="48" fill="#3f6a39"/>
+    <circle cx="1105" cy="265" r="32" fill="#4b7b44"/>
+  </g>
+
+  <!-- Central Walkway -->
+  <polygon points="560,385 640,385 710,500 490,500" fill="#d8cfc1"/>
+</svg>

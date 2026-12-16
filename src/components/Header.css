@@ -1,0 +1,387 @@
+.site-header {
+  background-color: var(--color-white);
+  position: relative;
+  z-index: 40;
+}
+
+.institutional-header {
+  position: relative;
+  overflow: hidden;
+  padding: 17px 0 15px 0;
+  background: linear-gradient(180deg, #fffdf8 0%, #fcf7ea 52%, #f7eed9 100%);
+  border-top: 3px solid var(--color-primary);
+  border-bottom: 2px solid var(--color-gold);
+}
+
+/* Thin metallic golden inner top & bottom decorative rules */
+.institutional-header::before,
+.institutional-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(199, 152, 20, 0.25) 0%,
+    #e8b82e 22%,
+    #f6dc82 50%,
+    #e8b82e 78%,
+    rgba(199, 152, 20, 0.25) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.institutional-header::before {
+  top: 3px;
+}
+
+.institutional-header::after {
+  bottom: 3px;
+  height: 1px;
+  opacity: 0.75;
+}
+
+.institutional-header__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.header-emblem-watermark {
+  position: absolute;
+  inset: -12px;
+  background-repeat: repeat;
+  background-size: 94px 94px;
+  background-position: center;
+  opacity: 0.038;
+  filter: grayscale(40%) sepia(25%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 86% 88% at 50% 50%,
+    rgba(0, 0, 0, 0.38) 0%,
+    rgba(0, 0, 0, 0.75) 58%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 86% 88% at 50% 50%,
+    rgba(0, 0, 0, 0.38) 0%,
+    rgba(0, 0, 0, 0.75) 58%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+.header-building-silhouette {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(820px, 92%);
+  height: 100%;
+  color: var(--color-primary);
+  opacity: 0.045;
+}
+
+.header-corner-motif {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  opacity: 0.42;
+}
+
+.header-corner-motif--tl {
+  top: 8px;
+  left: 8px;
+}
+
+.header-corner-motif--tr {
+  top: 8px;
+  right: 8px;
+  transform: scaleX(-1);
+}
+
+.header-corner-motif--bl {
+  bottom: 8px;
+  left: 8px;
+  transform: scaleY(-1);
+}
+
+.header-corner-motif--br {
+  bottom: 8px;
+  right: 8px;
+  transform: scale(-1, -1);
+}
+
+.institutional-header__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.institutional-header__inner::before {
+  content: '';
+}
+
+/* Tightly Grouped Left Logo + Center Text + Right University Emblem */
+.header-brand-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.header-logo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-college-logo {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  box-shadow: 0 0 0 2px rgba(232, 184, 46, 0.45);
+}
+
+.header-identity {
+  text-align: center;
+  min-width: 0;
+  line-height: 1.26;
+}
+
+.header-identity__hindi {
+  font-family: var(--font-hindi);
+  font-size: clamp(1.5rem, 2.9vw, 2.4rem);
+  font-weight: 700;
+  color: #a4001f;
+  margin: 0 0 4px 0;
+  line-height: 1.18;
+}
+
+.header-identity__english {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.54vw, 1.32rem);
+  font-weight: 800;
+  color: #8b001d;
+  letter-spacing: 0.015em;
+  margin: 0 0 5px 0;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.header-identity__address {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1c1c1c;
+  letter-spacing: 0.02em;
+  margin: 0 0 2px 0;
+}
+
+.header-identity__est {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 2px 0;
+}
+
+.header-identity__affiliation {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1c1c1c;
+  margin: 0 0 2px 0;
+}
+
+.header-identity__recognition {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.header-emblem-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-univ-emblem {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  box-shadow: 0 0 0 2px rgba(232, 184, 46, 0.45);
+}
+
+/* Right Language Selector & Search Cluster */
+.header-utility-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-self: end;
+  gap: 7px;
+  flex-shrink: 0;
+  align-self: start;
+  padding-top: 4px;
+}
+
+.header-lang-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.header-lang-select {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: 1px solid #9e9e9e;
+  border-radius: 2px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.header-lang-caption {
+  font-size: 0.74rem;
+  color: var(--color-text-light);
+}
+
+.header-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-bg-light);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 2px;
+  padding: 5px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.header-search-btn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+/* Tablet & Compact Laptop Layout */
+@media (max-width: 1200px) {
+  .institutional-header__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .institutional-header__inner::before {
+    display: none;
+  }
+
+  .header-brand-cluster {
+    gap: 14px;
+  }
+
+  .header-identity__english {
+    white-space: normal;
+  }
+
+  .header-college-logo {
+    width: 88px;
+    height: 88px;
+  }
+
+  .header-univ-emblem {
+    width: 88px;
+    height: 88px;
+  }
+
+  .header-utility-cluster {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    padding-top: 2px;
+    gap: 12px;
+  }
+
+  .header-lang-wrap {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+/* Mobile Header */
+@media (max-width: 680px) {
+  .institutional-header {
+    padding: 13px 0 11px 0;
+  }
+
+  .header-corner-motif {
+    width: 42px;
+    height: 42px;
+    opacity: 0.34;
+  }
+
+  .header-emblem-watermark {
+    background-size: 68px 68px;
+  }
+
+  .header-brand-cluster {
+    display: grid;
+    grid-template-columns: 56px 1fr 56px;
+    gap: 8px;
+    width: 100%;
+    align-items: center;
+  }
+
+  .header-college-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .header-univ-emblem {
+    width: 56px;
+    height: 56px;
+  }
+
+  .header-identity__hindi {
+    font-size: 0.96rem;
+  }
+
+  .header-identity__english {
+    font-size: 0.82rem;
+    letter-spacing: 0.01em;
+  }
+
+  .header-identity__address {
+    font-size: 0.68rem;
+  }
+
+  .header-identity__est,
+  .header-identity__recognition {
+    display: none;
+  }
+
+  .header-identity__affiliation {
+    font-size: 0.69rem;
+  }
+
+  .header-lang-caption {
+    display: none;
+  }
+}

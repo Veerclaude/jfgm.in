@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Representative Academic &amp; Cultural Event Illustration">
+  <rect width="800" height="500" fill="#f5efe6"/>
+  <rect x="0" y="0" width="800" height="28" fill="#78001d"/>
+  <rect x="0" y="28" width="800" height="5" fill="#e8b82e"/>
+  <rect x="85" y="70" width="630" height="225" fill="#ffffff" stroke="#78001d" stroke-width="4"/>
+  <rect x="110" y="95" width="580" height="175" fill="#fdf7e3" stroke="#e8b82e" stroke-width="2"/>
+  <text x="400" y="165" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#78001d">ACADEMIC &amp; CULTURAL AUDITORIUM</text>
+  <text x="400" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#555555">Jamuna Devi Phool Kunwari Balika Mahavidyalaya</text>
+  <rect x="40" y="315" width="720" height="32" fill="#600019"/>
+  <rect x="335" y="265" width="130" height="50" fill="#7a4c2f"/>
+  <rect x="40" y="347" width="720" height="153" fill="#e8dfd1"/>
+  <g fill="#78001d" opacity="0.75">
+    <rect x="110" y="382" width="110" height="40" rx="2"/>
+    <rect x="260" y="382" width="110" height="40" rx="2"/>
+    <rect x="430" y="382" width="110" height="40" rx="2"/>
+    <rect x="580" y="382" width="110" height="40" rx="2"/>
+  </g>
+</svg>

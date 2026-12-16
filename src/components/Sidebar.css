@@ -1,0 +1,75 @@
+.inner-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Solid Maroon Rounded Sidebar Card Matched to Reference Screenshot */
+.sidebar-menu-box {
+  background-color: var(--color-primary);
+  border-radius: 6px;
+  padding: 6px 0 12px 0;
+  box-shadow: var(--shadow-subtle);
+  overflow: hidden;
+}
+
+.sidebar-menu-box__header {
+  padding: 16px 20px 10px 20px;
+}
+
+.sidebar-menu-box__header h2 {
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 1.32rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.sidebar-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 14px;
+}
+
+.sidebar-menu-list li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar-menu-list li:last-child {
+  border-bottom: none;
+}
+
+.sidebar-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 8px;
+  font-size: 0.91rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  transition: color var(--transition-fast), background-color var(--transition-fast),
+    padding-left var(--transition-fast);
+}
+
+.sidebar-menu-chevron {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sidebar-menu-link:hover {
+  color: var(--color-gold);
+  padding-left: 12px;
+}
+
+.sidebar-menu-link:hover .sidebar-menu-chevron {
+  color: var(--color-gold);
+}
+
+.sidebar-menu-link.is-active {
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.sidebar-menu-link.is-active .sidebar-menu-chevron {
+  color: var(--color-gold);
+}

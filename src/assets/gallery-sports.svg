@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Representative Campus Sports Ground Illustration">
+  <rect width="800" height="500" fill="#dbe6f0"/>
+  <rect y="260" width="800" height="240" fill="#4f7c46"/>
+  <ellipse cx="400" cy="370" rx="280" ry="86" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <ellipse cx="400" cy="370" rx="240" ry="68" fill="#5c8e51" stroke="#e8b82e" stroke-width="2" stroke-dasharray="10 6"/>
+  <line x1="400" y1="302" x2="400" y2="438" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="400" cy="370" r="24" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <rect x="140" y="160" width="520" height="100" fill="#f7f2e8" stroke="#c8bcab" stroke-width="2"/>
+  <rect x="130" y="150" width="540" height="12" fill="#78001d"/>
+  <line x1="130" y1="162" x2="670" y2="162" stroke="#e8b82e" stroke-width="3"/>
+</svg>

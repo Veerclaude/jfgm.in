@@ -1,0 +1,40 @@
+:root {
+  /* Institutional Colour Palette (Matched to Reference Screenshot) */
+  --color-primary: #78001d;
+  --color-primary-deep: #660018;
+  --color-primary-darker: #4a0011;
+  --color-gold: #e8b82e;
+  --color-gold-dark: #c79814;
+  --color-gold-soft: #fdf7e3;
+  --color-white: #ffffff;
+  --color-bg-light: #f7f7f7;
+  --color-bg-subtle: #f1efec;
+  --color-text: #292929;
+  --color-text-muted: #555555;
+  --color-text-light: #6e6e6e;
+  --color-border: #e2e2e2;
+  --color-border-strong: #cccccc;
+
+  /* Semantic Status */
+  --color-success: #1b6b3a;
+  --color-success-bg: #edf7f1;
+  --color-warning: #8a5300;
+  --color-warning-bg: #fff8e6;
+  --color-danger: #a40025;
+  --color-danger-bg: #fdf0f3;
+
+  /* Typography */
+  --font-sans: 'Source Sans 3', 'Segoe UI', 'Noto Sans Devanagari', Roboto, Arial, sans-serif;
+  --font-serif: 'Source Sans 3', 'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif;
+  --font-hindi: 'Noto Sans Devanagari', 'Nirmala UI', 'Source Sans 3', sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1280px;
+  --radius-xs: 2px;
+  --radius-sm: 5px;
+  --shadow-subtle: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-dropdown: 0 6px 18px rgba(0, 0, 0, 0.16);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+}

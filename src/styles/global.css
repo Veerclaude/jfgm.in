@@ -1,0 +1,435 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-deep);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-serif);
+  color: var(--color-text);
+  line-height: 1.3;
+  margin-top: 0;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+ul,
+ol {
+  margin-top: 0;
+  padding-left: 1.25rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-gold);
+  color: var(--color-primary-darker);
+  padding: 8px 14px;
+  font-weight: 700;
+  z-index: 9999;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* Traditional Section Headings (Reference Underline Style) */
+.section-heading {
+  position: relative;
+  padding-bottom: 10px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 140px;
+  height: 2px;
+  background-color: var(--color-gold);
+}
+
+.section-heading--center {
+  text-align: center;
+}
+
+.section-heading--center::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.section-heading__eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.section-heading__title {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0;
+}
+
+/* Double-Chevron Gold Bullet List (Reference Style) */
+.dvc-bullet-list {
+  list-style: none;
+  margin: 0 0 18px 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.dvc-bullet-list li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--color-text-muted);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.dvc-bullet-list li::before {
+  content: '»';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  color: var(--color-gold-dark);
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 20px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-deep);
+  border-color: var(--color-primary-deep);
+  color: var(--color-white);
+}
+
+.btn--gold {
+  background-color: var(--color-gold);
+  color: var(--color-primary-darker);
+  border-color: var(--color-gold);
+}
+
+.btn--gold:hover {
+  background-color: #d6a620;
+  border-color: #d6a620;
+  color: var(--color-primary-darker);
+}
+
+.btn--outline-maroon {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn--outline-maroon:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn--outline-white {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.btn--outline-white:hover {
+  background-color: var(--color-white);
+  color: var(--color-primary-deep);
+}
+
+.btn--sm {
+  padding: 6px 12px;
+  font-size: 0.84rem;
+}
+
+/* Placeholder / Verification Callouts */
+.placeholder-note {
+  background-color: var(--color-gold-soft);
+  border: 1px solid #e4cc80;
+  border-left: 4px solid var(--color-gold-dark);
+  padding: 12px 15px;
+  font-size: 0.9rem;
+  color: #4d3800;
+  margin-bottom: 18px;
+  border-radius: var(--radius-xs);
+}
+
+.placeholder-note strong {
+  color: var(--color-primary-deep);
+}
+
+.placeholder-tag {
+  display: inline-block;
+  background-color: var(--color-gold-soft);
+  border: 1px dashed var(--color-gold-dark);
+  color: #5c4200;
+  padding: 1px 7px;
+  font-size: 0.82em;
+  font-weight: 600;
+  border-radius: var(--radius-xs);
+}
+
+/* Institutional Tables */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  margin-bottom: 20px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  background-color: var(--color-white);
+}
+
+.data-table th,
+.data-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.data-table thead th {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-gold);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: var(--color-bg-light);
+}
+
+.data-table tbody tr:hover {
+  background-color: #fbf5e6;
+}
+
+/* Academic Cards */
+.academic-box {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  padding: 20px;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-subtle);
+}
+
+.academic-box--gold-top {
+  border-top-color: var(--color-gold);
+}
+
+/* Page Sections */
+.page-section {
+  padding: 46px 0;
+}
+
+.page-section--tinted {
+  background-color: var(--color-bg-light);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width: 768px) {
+  .page-section {
+    padding: 32px 0;
+  }
+}
+
+/* Up-to-Down Section Entrance Animation Across All Navigated Pages & Sections */
+@keyframes sectionRevealDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.route-stage .home-page > section,
+.route-stage > section,
+.route-stage .page-banner,
+.route-stage .inner-page__sidebar-col {
+  animation: sectionRevealDown 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.route-stage .page-banner {
+  animation-delay: 0ms;
+}
+
+.route-stage .inner-page__sidebar-col {
+  animation-delay: 50ms;
+}
+
+.route-stage .inner-content-card > * {
+  animation: sectionRevealDown 340ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.route-stage .inner-content-card > *:nth-child(1) {
+  animation-delay: 60ms;
+}
+
+.route-stage .inner-content-card > *:nth-child(2) {
+  animation-delay: 105ms;
+}
+
+.route-stage .inner-content-card > *:nth-child(3) {
+  animation-delay: 150ms;
+}
+
+.route-stage .inner-content-card > *:nth-child(4) {
+  animation-delay: 195ms;
+}
+
+.route-stage .inner-content-card > *:nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.route-stage .inner-content-card > *:nth-child(n + 6) {
+  animation-delay: 275ms;
+}
+
+.route-stage .home-page > section:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.route-stage .home-page > section:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.route-stage .home-page > section:nth-child(3) {
+  animation-delay: 130ms;
+}
+
+.route-stage .home-page > section:nth-child(4) {
+  animation-delay: 190ms;
+}
+
+.route-stage .home-page > section:nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.route-stage .home-page > section:nth-child(n + 6) {
+  animation-delay: 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-stage .home-page > section,
+  .route-stage > section,
+  .route-stage .page-banner,
+  .route-stage .inner-page__sidebar-col,
+  .route-stage .inner-content-card > * {
+    animation: none !important;
+  }
+}
