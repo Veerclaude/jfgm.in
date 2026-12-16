@@ -160,7 +160,7 @@ export default function Footer() {
               <span
                 className="footer-visitor-counter"
                 data-testid="visitor-counter"
-                title="Live server-tracked website visitor count"
+                title="Website visitor count"
               >
                 <span className="footer-visitor-dot" aria-hidden="true" />
                 <Users size={13} aria-hidden="true" />

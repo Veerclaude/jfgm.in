@@ -1,25 +1,23 @@
 const SESSION_ID_KEY = 'jfgm_visitor_session_id';
 const VISIT_RECORDED_KEY = 'jfgm_visit_recorded_for_session';
+const STATS_STORAGE_KEY = 'jfgm_visitor_stats';
+const CHANNEL_NAME = 'jfgm_visitor_channel';
 
 let fallbackSessionId = null;
 let recordedSessionInMemory = null;
-let inFlightHitPromise = null;
 
-function getApiBaseUrl() {
-  const configured = import.meta.env?.VITE_VISITOR_API_URL || '';
-  return configured.replace(/\/$/, '');
+function getIstDateString(date = new Date()) {
+  const istOffsetMs = 5.5 * 60 * 60 * 1000;
+  return new Date(date.getTime() + istOffsetMs).toISOString().slice(0, 10);
 }
 
 function getOrCreateSessionId() {
   if (typeof window === 'undefined') {
     return 'ssr-session';
   }
-
   try {
     const existing = window.sessionStorage.getItem(SESSION_ID_KEY);
-    if (existing) {
-      return existing;
-    }
+    if (existing) return existing;
 
     const generated =
       typeof window.crypto?.randomUUID === 'function'
@@ -37,9 +35,7 @@ function getOrCreateSessionId() {
 }
 
 function isVisitRecordedForSession(sessionId) {
-  if (recordedSessionInMemory === sessionId) {
-    return true;
-  }
+  if (recordedSessionInMemory === sessionId) return true;
   try {
     return window.sessionStorage.getItem(VISIT_RECORDED_KEY) === sessionId;
   } catch {
@@ -52,153 +48,106 @@ function markVisitRecorded(sessionId) {
   try {
     window.sessionStorage.setItem(VISIT_RECORDED_KEY, sessionId);
   } catch {
-    // Ignore storage quota or private-mode restrictions; memory guard remains active.
+    // Ignore storage restrictions in private mode.
   }
 }
 
-async function fetchStatsOnly(baseUrl) {
-  const response = await fetch(`${baseUrl}/api/visitors`, {
-    method: 'GET',
-    cache: 'no-store',
-  });
-  if (!response.ok) {
-    throw new Error(`Visitor stats request failed with status ${response.status}`);
-  }
-  return response.json();
-}
-
-async function postVisitorHitOnce(baseUrl, sessionId) {
-  if (inFlightHitPromise) {
-    return inFlightHitPromise;
-  }
-
-  inFlightHitPromise = (async () => {
-    const response = await fetch(`${baseUrl}/api/visitors/hit`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ sessionId }),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Visitor hit request failed with status ${response.status}`);
-    }
-
-    const payload = await response.json();
-    markVisitRecorded(sessionId);
-    return payload;
-  })();
-
+function readLocalStats() {
+  const today = getIstDateString();
   try {
-    return await inFlightHitPromise;
-  } finally {
-    inFlightHitPromise = null;
+    const raw = window.localStorage.getItem(STATS_STORAGE_KEY);
+    if (!raw) {
+      return { totalVisits: 0, todayDate: today, todayVisits: 0 };
+    }
+    const parsed = JSON.parse(raw);
+    const totalVisits = Math.max(0, Number(parsed.totalVisits) || 0);
+    const todayVisits =
+      parsed.todayDate === today ? Math.max(0, Number(parsed.todayVisits) || 0) : 0;
+    return { totalVisits, todayDate: today, todayVisits };
+  } catch {
+    return { totalVisits: 0, todayDate: today, todayVisits: 0 };
   }
 }
 
-async function recordOrFetchVisitorStats(baseUrl, sessionId) {
-  if (isVisitRecordedForSession(sessionId)) {
-    return fetchStatsOnly(baseUrl);
+function writeLocalStats(stats) {
+  try {
+    window.localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(stats));
+  } catch {
+    // Ignore storage quota or private-mode restrictions.
   }
-  return postVisitorHitOnce(baseUrl, sessionId);
+}
+
+function toPublicState(stats) {
+  return {
+    status: 'online',
+    totalVisits: stats.totalVisits,
+    todayVisits: stats.todayVisits,
+    activeVisitors: 1,
+    todayDate: stats.todayDate,
+    lastUpdated: new Date().toISOString(),
+  };
 }
 
 /**
- * Records a page visit once per browser session and subscribes to live server-side
- * visitor statistics updates via Server-Sent Events with periodic fallback polling.
+ * Pure frontend visitor counter using localStorage + sessionStorage deduplication
+ * and cross-tab BroadcastChannel/storage synchronization (no backend required).
  */
 export function recordAndSubscribeVisitorStats(onUpdate) {
-  const baseUrl = getApiBaseUrl();
-  const sessionId = getOrCreateSessionId();
-  let closed = false;
-  let eventSource = null;
-
-  const emitOnline = (data) => {
-    if (closed || !data || typeof data.totalVisits !== 'number') {
-      return;
-    }
-    onUpdate({
-      status: 'online',
-      totalVisits: data.totalVisits,
-      todayDate: data.todayDate || null,
-      todayVisits: typeof data.todayVisits === 'number' ? data.todayVisits : 0,
-      activeVisitors: typeof data.activeVisitors === 'number' ? data.activeVisitors : 0,
-      lastUpdated: data.lastUpdated || null,
-    });
-  };
-
-  const emitOffline = () => {
-    if (!closed) {
-      onUpdate({ status: 'offline' });
-    }
-  };
-
-  const syncNow = async () => {
-    try {
-      const data = await recordOrFetchVisitorStats(baseUrl, sessionId);
-      emitOnline(data);
-    } catch {
-      emitOffline();
-    }
-  };
-
-  void syncNow();
-
-  let pollTimer = null;
-  let handlePageHide = null;
-
-  if (typeof window !== 'undefined') {
-    if (typeof window.EventSource === 'function') {
-      eventSource = new window.EventSource(`${baseUrl}/api/visitors/stream`);
-
-      eventSource.addEventListener('stats', (event) => {
-        if (closed) return;
-        try {
-          const data = JSON.parse(event.data);
-          if (!isVisitRecordedForSession(sessionId)) {
-            void syncNow();
-          } else {
-            emitOnline(data);
-          }
-        } catch {
-          // Ignore malformed SSE payload
-        }
-      });
-
-      eventSource.onerror = () => {
-        if (closed) return;
-        void fetchStatsOnly(baseUrl)
-          .then((data) => emitOnline(data))
-          .catch(() => emitOffline());
-      };
-    }
-
-    handlePageHide = () => {
-      if (eventSource) {
-        eventSource.close();
-        eventSource = null;
-      }
-    };
-    window.addEventListener('pagehide', handlePageHide);
-
-    pollTimer = window.setInterval(() => {
-      if (!closed) {
-        void syncNow();
-      }
-    }, 30000);
+  if (typeof window === 'undefined') {
+    return () => {};
   }
 
+  let isDisposed = false;
+  const sessionId = getOrCreateSessionId();
+  let channel = null;
+
+  try {
+    if (typeof window.BroadcastChannel === 'function') {
+      channel = new window.BroadcastChannel(CHANNEL_NAME);
+    }
+  } catch {
+    channel = null;
+  }
+
+  let stats = readLocalStats();
+  if (!isVisitRecordedForSession(sessionId)) {
+    stats = {
+      totalVisits: stats.totalVisits + 1,
+      todayDate: getIstDateString(),
+      todayVisits: stats.todayVisits + 1,
+    };
+    writeLocalStats(stats);
+    markVisitRecorded(sessionId);
+    try {
+      channel?.postMessage(stats);
+    } catch {
+      // ignore
+    }
+  }
+
+  onUpdate(toPublicState(stats));
+
+  function handleStorage(event) {
+    if (isDisposed || event.key !== STATS_STORAGE_KEY) return;
+    onUpdate(toPublicState(readLocalStats()));
+  }
+
+  function handleChannelMessage(event) {
+    if (isDisposed || !event?.data) return;
+    onUpdate(toPublicState(event.data));
+  }
+
+  window.addEventListener('storage', handleStorage);
+  channel?.addEventListener('message', handleChannelMessage);
+
   return () => {
-    closed = true;
-    if (pollTimer !== null) {
-      window.clearInterval(pollTimer);
-    }
-    if (handlePageHide && typeof window !== 'undefined') {
-      window.removeEventListener('pagehide', handlePageHide);
-    }
-    if (eventSource) {
-      eventSource.close();
+    isDisposed = true;
+    window.removeEventListener('storage', handleStorage);
+    channel?.removeEventListener('message', handleChannelMessage);
+    try {
+      channel?.close();
+    } catch {
+      // ignore
     }
   };
 }

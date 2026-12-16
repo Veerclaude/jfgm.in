@@ -5,9 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "server": "node server/visitorServer.js",
-    "dev:all": "node server/startDev.js",
-    "start:prod": "node server/visitorServer.js --serve-dist",
     "build": "vite build",
     "preview": "vite preview"
   },
