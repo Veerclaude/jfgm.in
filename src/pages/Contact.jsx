@@ -68,19 +68,15 @@ export default function Contact() {
       <h3>Location Map</h3>
       <div style={{ border: '1px solid #dddddd', padding: 6, marginBottom: 12 }}>
         <iframe
-          title="Google Map of Umesh Nagar, Gram Chak Hanuman, Unnao"
-          src={`https://maps.google.com/maps?q=${encodeURIComponent(
-            COLLEGE_INFO.contact.mapQuery
-          )}&t=&z=13&ie=UTF8&iwloc=&output=embed`}
+          title="Google Map of Jamuna Devi Phool Kunwari Balika Mahavidyalaya, Unnao"
+          src={COLLEGE_INFO.contact.mapEmbedUrl}
           style={{ width: '100%', height: 320, border: 0, display: 'block' }}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
       </div>
       <a
-        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-          COLLEGE_INFO.contact.mapQuery
-        )}`}
+        href={COLLEGE_INFO.contact.mapUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="btn btn--outline-maroon btn--sm"

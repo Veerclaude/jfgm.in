@@ -429,9 +429,7 @@ export default function Home() {
                   <span>Contact Us</span>
                 </Link>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    COLLEGE_INFO.contact.mapQuery
-                  )}`}
+                  href={COLLEGE_INFO.contact.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn--outline-maroon"
@@ -445,9 +443,7 @@ export default function Home() {
             <div className="home-contact-map academic-box">
               <iframe
                 title="Jamuna Devi Phool Kunwari Balika Mahavidyalaya Location Map"
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(
-                  COLLEGE_INFO.contact.mapQuery
-                )}&t=&z=13&ie=UTF8&iwloc=&output=embed`}
+                src={COLLEGE_INFO.contact.mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

@@ -33,7 +33,11 @@ export const COLLEGE_INFO = {
     emailOfficial: 'jfgmahavidyalay@gmail.com',
     emailPrincipal: '[Principal Office Email — To Be Updated]',
     officeHours: 'Monday to Saturday, 10:00 AM to 05:00 PM',
-    mapQuery: '26.988159, 80.237659',
+    mapQuery: 'Jamuna devi phool kunwari balika Mahavidhalay Chak Hanuman Unnao',
+    mapEmbedUrl:
+      'https://maps.google.com/maps?q=Jamuna+devi+phool+kunwari+balika+Mahavidhalay+Chak+Hanuman+Unnao&ll=26.988159,80.237659&z=16&output=embed',
+    mapUrl:
+      'https://www.google.com/maps/place/Jamuna+devi+phool+kunwari+balika+Mahavidhalay+Chak+Hanuman+Unnao/@26.988159,80.2350841,17z/data=!3m1!4b1!4m12!1m5!8m4!1e2!2s112179034284272095948!3m1!1e1!3m5!1s0x399e850038bc7033:0xf3549c5ade98682f!8m2!3d26.988159!4d80.237659!16s%2Fg%2F11p7r24p3f?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D',
   },
   principal: {
     name: 'Dr. Alok Kumar',
