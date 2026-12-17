@@ -153,9 +153,6 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {COLLEGE_INFO.englishName}, Unnao. All Rights Reserved.
           </p>
           <div className="footer-bottom-meta" aria-live="polite">
-            <span className="footer-affiliation">
-              Affiliated to {COLLEGE_INFO.affiliation.universityEnglish}
-            </span>
             {visitorStats.status === 'online' ? (
               <span
                 className="footer-visitor-counter"
@@ -200,9 +197,27 @@ export default function Footer() {
             ) : (
               <span className="footer-visitor-counter" data-testid="visitor-counter">
                 <Users size={13} aria-hidden="true" />
-                <span>Visitors: Connecting...</span>
+                <span>
+                  Visitors: Connecting...
+                </span>
               </span>
             )}
+            <span className="footer-visitor-sep" aria-hidden="true">|</span>
+            <span className="footer-dev-inline">
+              Designed &amp; Developed by{' '}
+              <a
+                href="https://veercodex.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-dev-credit__link"
+              >
+                Veer
+              </a>{' '}
+              &bull;{' '}
+              <a href="mailto:mrxveer69@gmail.com" className="footer-dev-credit__link">
+                mrxveer69@gmail.com
+              </a>
+            </span>
           </div>
         </div>
       </div>

@@ -1,5 +1,13 @@
 import { Link } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import {
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
+  Phone,
+  Search,
+  Youtube,
+} from 'lucide-react';
 import collegeLogo from '../assets/college-logo.jpg';
 import csjmuEmblem from '../assets/csjmu-emblem.png';
 import { COLLEGE_INFO } from '../data/collegeData';
@@ -8,8 +16,77 @@ import './Header.css';
 
 const CORNER_POSITIONS = ['tl', 'tr', 'bl', 'br'];
 
+function WhatsAppIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  );
+}
+
+function XIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
 export default function Header({ onOpenSearch }) {
   const { lang, setLang, pick } = useLanguage();
+
+  const collegeLogoNode = (
+    <Link
+      to="/"
+      className="header-logo-link"
+      aria-label="Jamuna Devi Phool Kunwari Balika Mahavidyalaya Home"
+    >
+      <img
+        src={collegeLogo}
+        alt="Jamuna Devi Phool Kunwari Balika Mahavidyalaya Official Logo"
+        className="header-college-logo"
+        width="124"
+        height="124"
+      />
+    </Link>
+  );
+
+  const univEmblemNode = (
+    <a
+      href="https://csjmu.ac.in"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="header-emblem-link"
+      title="Chhatrapati Shahu Ji Maharaj University, Kanpur (Official Website)"
+    >
+      <img
+        src={csjmuEmblem}
+        alt="Chhatrapati Shahu Ji Maharaj University Kanpur Emblem"
+        className="header-univ-emblem"
+        width="124"
+        height="124"
+      />
+    </a>
+  );
+
+  const socialItems = [
+    { name: 'WhatsApp', href: `https://wa.me/91${COLLEGE_INFO.contact.phonePrimary}`, icon: <WhatsAppIcon /> },
+    { name: 'YouTube', href: null, icon: <Youtube size={14} aria-hidden="true" /> },
+    { name: 'X (Twitter)', href: null, icon: <XIcon /> },
+    { name: 'Instagram', href: null, icon: <Instagram size={14} aria-hidden="true" /> },
+    { name: 'LinkedIn', href: null, icon: <Linkedin size={14} aria-hidden="true" /> },
+    { name: 'Facebook', href: null, icon: <Facebook size={14} aria-hidden="true" /> },
+  ];
 
   return (
     <header className="site-header" role="banner">
@@ -17,16 +94,98 @@ export default function Header({ onOpenSearch }) {
         Skip to main content
       </a>
 
+      {/* Top Royal Maroon Utility Strip: Email + Phone (Left) & Social Icons + Language + Search (Right) */}
+      <div className="header-topbar">
+        <div className="container header-topbar__inner">
+          <div className="header-topbar__contact">
+            <a
+              href={`mailto:${COLLEGE_INFO.contact.emailOfficial}`}
+              className="header-topbar__contact-link"
+            >
+              <Mail size={14} className="header-topbar__icon" aria-hidden="true" />
+              <span>{COLLEGE_INFO.contact.emailOfficial}</span>
+            </a>
+            <span className="header-topbar__sep" aria-hidden="true">|</span>
+            <a
+              href={`tel:${COLLEGE_INFO.contact.phonePrimary}`}
+              className="header-topbar__contact-link"
+            >
+              <Phone size={14} className="header-topbar__icon" aria-hidden="true" />
+              <span>{COLLEGE_INFO.contact.phonePrimary}</span>
+            </a>
+          </div>
+
+          <div className="header-topbar__right">
+            <div className="header-topbar__socials" aria-label="Social media">
+              {socialItems.map((item) =>
+                item.href ? (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="header-topbar__social-link"
+                    title={item.name}
+                    aria-label={item.name}
+                  >
+                    {item.icon}
+                  </a>
+                ) : (
+                  <button
+                    key={item.name}
+                    type="button"
+                    className="header-topbar__social-link"
+                    title={`${item.name} — Link Coming Soon`}
+                    aria-label={`${item.name} (Link Coming Soon)`}
+                    onClick={(e) => e.preventDefault()}
+                  >
+                    {item.icon}
+                  </button>
+                )
+              )}
+            </div>
+
+            <span className="header-topbar__sep header-topbar__sep--hide-sm" aria-hidden="true">|</span>
+
+            <div className="header-utility-cluster">
+              <div className="header-lang-wrap">
+                <label htmlFor="header-lang-select" className="sr-only">
+                  Select Language
+                </label>
+                <select
+                  id="header-lang-select"
+                  className="header-lang-select"
+                  value={lang}
+                  onChange={(e) => setLang(e.target.value)}
+                  aria-label="Select Language"
+                >
+                  <option value="en">Select Language (English)</option>
+                  <option value="hi">हिन्दी (Hindi)</option>
+                </select>
+              </div>
+
+              <button
+                type="button"
+                className="header-search-btn"
+                onClick={onOpenSearch}
+                aria-label="Search college website"
+              >
+                <Search size={14} aria-hidden="true" />
+                <span>{lang === 'hi' ? 'खोजें' : 'Search'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Institutional Header with Ivory Gradient, Gold Trim & Subtle Watermarks */}
       <div className="institutional-header">
         <div className="institutional-header__backdrop" aria-hidden="true">
-          {/* Low-opacity repeating watermark pattern using the existing college emblem */}
           <div
             className="header-emblem-watermark"
             style={{ backgroundImage: `url(${collegeLogo})` }}
           />
 
-          {/* Faint architectural college building silhouette behind title */}
           <svg
             className="header-building-silhouette"
             viewBox="0 0 820 170"
@@ -56,7 +215,6 @@ export default function Header({ onOpenSearch }) {
             </g>
           </svg>
 
-          {/* Subtle traditional floral corner motifs */}
           {CORNER_POSITIONS.map((pos) => (
             <svg
               key={pos}
@@ -99,21 +257,18 @@ export default function Header({ onOpenSearch }) {
         </div>
 
         <div className="container institutional-header__inner">
-          {/* Tightly Centered Logo + Bilingual Text + University Emblem Cluster */}
+          {/* Centered Balanced Logo + Bilingual Identity + University Emblem (3D Flip & Swap) */}
           <div className="header-brand-cluster">
-            <Link
-              to="/"
-              className="header-logo-link"
-              aria-label="Jamuna Devi Phool Kunwari Balika Mahavidyalaya Home"
-            >
-              <img
-                src={collegeLogo}
-                alt="Jamuna Devi Phool Kunwari Balika Mahavidyalaya Official Logo"
-                className="header-college-logo"
-                width="112"
-                height="112"
-              />
-            </Link>
+            <div className="header-logo-circle">
+              <div className="header-logo-flipper">
+                <div className="header-logo-face header-logo-face--front">
+                  {collegeLogoNode}
+                </div>
+                <div className="header-logo-face header-logo-face--back">
+                  {univEmblemNode}
+                </div>
+              </div>
+            </div>
 
             <div className="header-identity">
               <p className="header-identity__hindi" lang="hi">
@@ -122,75 +277,57 @@ export default function Header({ onOpenSearch }) {
               <h1 className="header-identity__english">
                 {COLLEGE_INFO.englishUpper}
               </h1>
-              <p className="header-identity__address">
-                {lang === 'hi'
-                  ? 'उमेश नगर, ग्राम चक हनुमान, उन्नाव - उत्तर प्रदेश (209869)'
-                  : 'UMESH NAGAR, GRAM CHAK HANUMAN, UNNAO - UTTAR PRADESH (209869)'}
-              </p>
-              <p className="header-identity__est">
-                {lang === 'hi'
-                  ? `(${pick(COLLEGE_INFO.institutionType)} | स्थापना: ${COLLEGE_INFO.establishedYear})`
-                  : `(${pick(COLLEGE_INFO.institutionType)} | Since ${COLLEGE_INFO.establishedYear})`}
-              </p>
-              <p className="header-identity__affiliation">
-                {lang === 'hi'
-                  ? `संबद्ध: ${COLLEGE_INFO.affiliation.universityHindi}`
-                  : `Affiliated to ${COLLEGE_INFO.affiliation.universityEnglish}, U.P.`}
-              </p>
-              <p className="header-identity__recognition">
-                {lang === 'hi'
-                  ? `मान्यता स्थिति: ${COLLEGE_INFO.ugcStatus}`
-                  : `Recognition Status: ${COLLEGE_INFO.ugcStatus}`}
-              </p>
+
+              {/* Subtle Antique Gold Ornamental Divider */}
+              <div className="header-identity__divider" aria-hidden="true">
+                <span className="header-identity__divider-line" />
+                <span className="header-identity__divider-diamond" />
+                <span className="header-identity__divider-line" />
+              </div>
+
+              <div className="header-identity__info">
+                <p className="header-identity__address">
+                  {lang === 'hi'
+                    ? 'उमेश नगर, ग्राम चक हनुमान, उन्नाव - उत्तर प्रदेश (209869)'
+                    : 'UMESH NAGAR, GRAM CHAK HANUMAN, UNNAO - UTTAR PRADESH (209869)'}
+                </p>
+                <p className="header-identity__meta-row">
+                  <span>
+                    {lang === 'hi'
+                      ? `${pick(COLLEGE_INFO.institutionType)} | स्थापना: ${COLLEGE_INFO.establishedYear}`
+                      : `${pick(COLLEGE_INFO.institutionType)} | Since ${COLLEGE_INFO.establishedYear}`}
+                  </span>
+                  <span className="header-identity__dot" aria-hidden="true">&bull;</span>
+                  <span>
+                    {lang === 'hi'
+                      ? `कोड: ${COLLEGE_INFO.affiliation.collegeCodePlaceholder} | AISHE: ${COLLEGE_INFO.aisheCode}`
+                      : `Code: ${COLLEGE_INFO.affiliation.collegeCodePlaceholder} | AISHE: ${COLLEGE_INFO.aisheCode}`}
+                  </span>
+                  <span className="header-identity__dot" aria-hidden="true">&bull;</span>
+                  <span>
+                    {lang === 'hi'
+                      ? `संबद्ध: ${COLLEGE_INFO.affiliation.universityHindi}`
+                      : `Affiliated to ${COLLEGE_INFO.affiliation.universityEnglish}, U.P.`}
+                  </span>
+                </p>
+                <p className="header-identity__recognition">
+                  {lang === 'hi'
+                    ? `मान्यता स्थिति: ${COLLEGE_INFO.ugcStatus}`
+                    : `Recognition Status: ${COLLEGE_INFO.ugcStatus}`}
+                </p>
+              </div>
             </div>
 
-            <a
-              href="https://csjmu.ac.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="header-emblem-link"
-              title="Chhatrapati Shahu Ji Maharaj University, Kanpur (Official Website)"
-            >
-              <img
-                src={csjmuEmblem}
-                alt="Chhatrapati Shahu Ji Maharaj University Kanpur Emblem"
-                className="header-univ-emblem"
-                width="112"
-                height="112"
-              />
-            </a>
-          </div>
-
-          {/* Right Utility Controls: Select Language + Search */}
-          <div className="header-utility-cluster">
-            <div className="header-lang-wrap">
-              <label htmlFor="header-lang-select" className="sr-only">
-                Select Language
-              </label>
-              <select
-                id="header-lang-select"
-                className="header-lang-select"
-                value={lang}
-                onChange={(e) => setLang(e.target.value)}
-                aria-label="Select Language"
-              >
-                <option value="en">Select Language (English)</option>
-                <option value="hi">हिन्दी (Hindi)</option>
-              </select>
-              <span className="header-lang-caption">
-                {lang === 'hi' ? 'चयनित भाषा: हिन्दी' : 'Bilingual View: EN / HI'}
-              </span>
+            <div className="header-logo-circle">
+              <div className="header-logo-flipper">
+                <div className="header-logo-face header-logo-face--front">
+                  {univEmblemNode}
+                </div>
+                <div className="header-logo-face header-logo-face--back">
+                  {collegeLogoNode}
+                </div>
+              </div>
             </div>
-
-            <button
-              type="button"
-              className="header-search-btn"
-              onClick={onOpenSearch}
-              aria-label="Search college website"
-            >
-              <Search size={14} aria-hidden="true" />
-              <span>{lang === 'hi' ? 'खोजें' : 'Search'}</span>
-            </button>
           </div>
         </div>
       </div>

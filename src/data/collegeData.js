@@ -33,7 +33,7 @@ export const COLLEGE_INFO = {
     emailOfficial: 'jfgmahavidyalay@gmail.com',
     emailPrincipal: '[Principal Office Email — To Be Updated]',
     officeHours: 'Monday to Saturday, 10:00 AM to 05:00 PM',
-    mapQuery: 'Gram Chak Hanuman, Ganjmuradabad, Unnao, Uttar Pradesh 209869',
+    mapQuery: '26.988159, 80.237659',
   },
   principal: {
     name: 'Dr. Alok Kumar',
@@ -60,7 +60,7 @@ export const COLLEGE_INFO = {
   manager: {
     name: 'Mr. Neeraj Kumar Tripathi',
     designation: 'Manager',
-    qualification: '[Institutional Management Role — To Be Updated]',
+    qualification: '',
     quote:
       'Providing dignified higher education opportunities for daughters of our region is our foremost responsibility and shared commitment.',
     messageParagraphs: [

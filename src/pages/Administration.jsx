@@ -3,7 +3,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { COLLEGE_INFO } from '../data/collegeData';
 import principalPhoto from '../assets/principal-photo.jpg';
 import directorPlaceholder from '../assets/director-placeholder.svg';
-import managerPlaceholder from '../assets/manager-placeholder.svg';
+import managerPhoto from '../assets/manager-photo.jpg';
 
 export function PrincipalMessagePage() {
   useDocumentMeta("Principal's Message");
@@ -85,17 +85,19 @@ function LeadershipDetailPage({ pageTitle, heading, roleLabel, photoSrc, photoAl
     >
       <h2>{heading}</h2>
 
-      <div className="placeholder-note">
-        <strong>Placeholder Notice:</strong> Replace the {roleLabel}&apos;s portrait photograph, full
-        name, credentials, and official approval date once confirmed by college administration.
-      </div>
+      {roleLabel === 'Director' && (
+        <div className="placeholder-note">
+          <strong>Placeholder Notice:</strong> Replace the {roleLabel}&apos;s portrait photograph,
+          full credentials, and official approval date once confirmed by college administration.
+        </div>
+      )}
 
       <div className="principal-inner-grid">
         <div className="principal-inner-grid__photo">
           <img
             src={photoSrc}
             alt={photoAlt}
-            style={{ width: '100%', border: '1px solid #c9c3bd', marginBottom: 10 }}
+            style={{ width: '100%', objectFit: 'cover', objectPosition: 'center top', border: '1px solid #c9c3bd', marginBottom: 10 }}
           />
           <p style={{ margin: '0 0 3px 0', fontWeight: 700, color: '#78001d' }}>
             {person.name}
@@ -103,9 +105,11 @@ function LeadershipDetailPage({ pageTitle, heading, roleLabel, photoSrc, photoAl
           <p style={{ margin: '0 0 3px 0', fontSize: '0.86rem', color: '#555555' }}>
             {person.designation}
           </p>
-          <p style={{ margin: 0, fontSize: '0.82rem', color: '#6e6e6e' }}>
-            {person.qualification}
-          </p>
+          {person.qualification && (
+            <p style={{ margin: 0, fontSize: '0.82rem', color: '#6e6e6e' }}>
+              {person.qualification}
+            </p>
+          )}
         </div>
 
         <div style={{ minWidth: 0 }}>
@@ -129,7 +133,7 @@ function LeadershipDetailPage({ pageTitle, heading, roleLabel, photoSrc, photoAl
           <p style={{ marginTop: 18, marginBottom: 0 }}>
             <strong>With best wishes,</strong>
             <br />
-            <span className="placeholder-tag">{person.name}</span>
+            <strong>{person.name}</strong>
             <br />
             {person.designation}, {COLLEGE_INFO.englishName}
           </p>
@@ -158,8 +162,8 @@ export function ManagerMessagePage() {
       pageTitle="Manager's Message"
       heading="From the Desk of Manager"
       roleLabel="Manager"
-      photoSrc={managerPlaceholder}
-      photoAlt="Manager portrait placeholder"
+      photoSrc={managerPhoto}
+      photoAlt={`Portrait of ${COLLEGE_INFO.manager.name}, Manager`}
       person={COLLEGE_INFO.manager}
     />
   );

@@ -1,5 +1,8 @@
 .main-navbar {
-  background-color: var(--color-primary-deep);
+  background: linear-gradient(180deg, #6e0019 0%, #520013 100%);
+  border-top: 2px solid #d4a428;
+  border-bottom: 2px solid rgba(212, 164, 40, 0.45);
+  box-shadow: 0 3px 10px rgba(40, 0, 8, 0.14);
   position: sticky;
   top: 0;
   z-index: 35;
@@ -12,41 +15,44 @@
 .desktop-nav-list {
   list-style: none;
   margin: 0;
-  padding: 2px 0;
+  padding: 0;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .desktop-nav-item {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: stretch;
 }
 
 .desktop-nav-link {
-  display: inline-block;
-  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  color: #fdf8eb;
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.83rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
-  padding: 6px 8px 5px 8px;
+  letter-spacing: 0.03em;
+  padding: 9px 10px 7px 10px;
   white-space: nowrap;
-  border-bottom: 2px solid transparent;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  border-bottom: 3px solid transparent;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
-.desktop-nav-item:hover > .desktop-nav-link,
-.desktop-nav-item.is-open > .desktop-nav-link {
-  color: var(--color-gold);
+.desktop-nav-item:hover>.desktop-nav-link,
+.desktop-nav-item.is-open>.desktop-nav-link {
+  color: #f6dc82;
+  background-color: rgba(255, 255, 255, 0.07);
 }
 
-.desktop-nav-item.is-active > .desktop-nav-link {
-  color: var(--color-gold);
-  border-bottom-color: var(--color-gold);
+.desktop-nav-item.is-active>.desktop-nav-link {
+  color: #f6dc82;
+  background-color: rgba(232, 184, 46, 0.12);
+  border-bottom-color: #e8b82e;
 }
 
 /* Up-to-Down Dropdown & Drawer Reveal Keyframes */
@@ -55,6 +61,7 @@
     opacity: 0;
     transform: translateY(-10px) scaleY(0.92);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scaleY(1);
@@ -66,6 +73,7 @@
     opacity: 0;
     transform: translateY(-6px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -77,6 +85,7 @@
     opacity: 0;
     transform: translateY(-12px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -88,6 +97,7 @@
     opacity: 0;
     transform: translateY(-8px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -112,52 +122,52 @@
   z-index: 50;
 }
 
-.desktop-nav-item:hover > .dropdown-menu,
-.desktop-nav-item.is-open > .dropdown-menu,
-.desktop-nav-item:focus-within > .dropdown-menu {
+.desktop-nav-item:hover>.dropdown-menu,
+.desktop-nav-item.is-open>.dropdown-menu,
+.desktop-nav-item:focus-within>.dropdown-menu {
   display: block;
   animation: navDropdownDown 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-.desktop-nav-item:hover > .dropdown-menu > li,
-.desktop-nav-item.is-open > .dropdown-menu > li,
-.desktop-nav-item:focus-within > .dropdown-menu > li {
+.desktop-nav-item:hover>.dropdown-menu>li,
+.desktop-nav-item.is-open>.dropdown-menu>li,
+.desktop-nav-item:focus-within>.dropdown-menu>li {
   animation: navDropdownItemDown 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-.desktop-nav-item:hover > .dropdown-menu > li:nth-child(1),
-.desktop-nav-item.is-open > .dropdown-menu > li:nth-child(1),
-.desktop-nav-item:focus-within > .dropdown-menu > li:nth-child(1) {
+.desktop-nav-item:hover>.dropdown-menu>li:nth-child(1),
+.desktop-nav-item.is-open>.dropdown-menu>li:nth-child(1),
+.desktop-nav-item:focus-within>.dropdown-menu>li:nth-child(1) {
   animation-delay: 25ms;
 }
 
-.desktop-nav-item:hover > .dropdown-menu > li:nth-child(2),
-.desktop-nav-item.is-open > .dropdown-menu > li:nth-child(2),
-.desktop-nav-item:focus-within > .dropdown-menu > li:nth-child(2) {
+.desktop-nav-item:hover>.dropdown-menu>li:nth-child(2),
+.desktop-nav-item.is-open>.dropdown-menu>li:nth-child(2),
+.desktop-nav-item:focus-within>.dropdown-menu>li:nth-child(2) {
   animation-delay: 55ms;
 }
 
-.desktop-nav-item:hover > .dropdown-menu > li:nth-child(3),
-.desktop-nav-item.is-open > .dropdown-menu > li:nth-child(3),
-.desktop-nav-item:focus-within > .dropdown-menu > li:nth-child(3) {
+.desktop-nav-item:hover>.dropdown-menu>li:nth-child(3),
+.desktop-nav-item.is-open>.dropdown-menu>li:nth-child(3),
+.desktop-nav-item:focus-within>.dropdown-menu>li:nth-child(3) {
   animation-delay: 85ms;
 }
 
-.desktop-nav-item:hover > .dropdown-menu > li:nth-child(4),
-.desktop-nav-item.is-open > .dropdown-menu > li:nth-child(4),
-.desktop-nav-item:focus-within > .dropdown-menu > li:nth-child(4) {
+.desktop-nav-item:hover>.dropdown-menu>li:nth-child(4),
+.desktop-nav-item.is-open>.dropdown-menu>li:nth-child(4),
+.desktop-nav-item:focus-within>.dropdown-menu>li:nth-child(4) {
   animation-delay: 115ms;
 }
 
-.desktop-nav-item:hover > .dropdown-menu > li:nth-child(5),
-.desktop-nav-item.is-open > .dropdown-menu > li:nth-child(5),
-.desktop-nav-item:focus-within > .dropdown-menu > li:nth-child(5) {
+.desktop-nav-item:hover>.dropdown-menu>li:nth-child(5),
+.desktop-nav-item.is-open>.dropdown-menu>li:nth-child(5),
+.desktop-nav-item:focus-within>.dropdown-menu>li:nth-child(5) {
   animation-delay: 145ms;
 }
 
-.desktop-nav-item:hover > .dropdown-menu > li:nth-child(6),
-.desktop-nav-item.is-open > .dropdown-menu > li:nth-child(6),
-.desktop-nav-item:focus-within > .dropdown-menu > li:nth-child(6) {
+.desktop-nav-item:hover>.dropdown-menu>li:nth-child(6),
+.desktop-nav-item.is-open>.dropdown-menu>li:nth-child(6),
+.desktop-nav-item:focus-within>.dropdown-menu>li:nth-child(6) {
   animation-delay: 175ms;
 }
 
@@ -250,8 +260,8 @@
   text-transform: uppercase;
 }
 
-.mobile-nav-item.is-active > .mobile-nav-link,
-.mobile-nav-item.is-active > .mobile-nav-row > .mobile-nav-link {
+.mobile-nav-item.is-active>.mobile-nav-link,
+.mobile-nav-item.is-active>.mobile-nav-row>.mobile-nav-link {
   color: var(--color-gold);
 }
 
@@ -323,12 +333,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .desktop-nav-item:hover > .dropdown-menu,
-  .desktop-nav-item.is-open > .dropdown-menu,
-  .desktop-nav-item:focus-within > .dropdown-menu,
-  .desktop-nav-item:hover > .dropdown-menu > li,
-  .desktop-nav-item.is-open > .dropdown-menu > li,
-  .desktop-nav-item:focus-within > .dropdown-menu > li,
+
+  .desktop-nav-item:hover>.dropdown-menu,
+  .desktop-nav-item.is-open>.dropdown-menu,
+  .desktop-nav-item:focus-within>.dropdown-menu,
+  .desktop-nav-item:hover>.dropdown-menu>li,
+  .desktop-nav-item.is-open>.dropdown-menu>li,
+  .desktop-nav-item:focus-within>.dropdown-menu>li,
   .mobile-nav-drawer,
   .mobile-submenu {
     animation: none !important;

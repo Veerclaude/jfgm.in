@@ -29,7 +29,7 @@ import {
 import campusPhoto from '../assets/campus-gate-real.jpg';
 import principalPhoto from '../assets/principal-photo.jpg';
 import directorPlaceholder from '../assets/director-placeholder.svg';
-import managerPlaceholder from '../assets/manager-placeholder.svg';
+import managerPhoto from '../assets/manager-photo.jpg';
 import './Home.css';
 
 const FACILITY_ICONS = {
@@ -132,8 +132,8 @@ export default function Home() {
         eyebrow="FROM THE DESK OF MANAGER"
         title={lang === 'hi' ? 'प्रबंधक का संदेश' : "Manager's Message"}
         tinted={false}
-        photoSrc={managerPlaceholder}
-        photoAlt="Manager photograph placeholder"
+        photoSrc={managerPhoto}
+        photoAlt={`Portrait of ${COLLEGE_INFO.manager.name}, Manager`}
         person={COLLEGE_INFO.manager}
         readMorePath="/administration/manager-message"
       />
