@@ -1,13 +1,5 @@
 import { Link } from 'react-router-dom';
-import {
-  Facebook,
-  Instagram,
-  Linkedin,
-  Mail,
-  Phone,
-  Search,
-  Youtube,
-} from 'lucide-react';
+import { Mail, Phone, Search } from 'lucide-react';
 import collegeLogo from '../assets/college-logo.jpg';
 import csjmuEmblem from '../assets/csjmu-emblem.png';
 import { COLLEGE_INFO } from '../data/collegeData';
@@ -16,28 +8,81 @@ import './Header.css';
 
 const CORNER_POSITIONS = ['tl', 'tr', 'bl', 'br'];
 
-function WhatsAppIcon() {
+function WhatsAppLogo() {
   return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" fill="#25D366" />
+      <path
+        fill="#ffffff"
+        d="M23.1 19.2c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2c-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5 4.4.7.3 1.2.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"
+      />
     </svg>
   );
 }
 
-function XIcon() {
+function YouTubeLogo() {
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="2" y="6" width="28" height="20" rx="6" fill="#FF0000" />
+      <polygon points="13,11 22,16 13,21" fill="#ffffff" />
+    </svg>
+  );
+}
+
+function XLogo() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" fill="#111111" stroke="#444444" strokeWidth="1" />
+      <path
+        fill="#ffffff"
+        d="M17.7 14.5 23 8.5h-1.3l-4.6 5.2-3.7-5.2H9l5.6 8-5.6 6.4h1.3l4.9-5.6 3.9 5.6H23l-5.3-8.4zm-1.7 2-.6-.8-4.5-6.4h1.9l3.6 5.1.6.8 4.7 6.7h-1.9l-3.8-5.4z"
+      />
+    </svg>
+  );
+}
+
+function InstagramLogo() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
+      <defs>
+        <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#f09433" />
+          <stop offset="25%" stopColor="#e6683c" />
+          <stop offset="50%" stopColor="#dc2743" />
+          <stop offset="75%" stopColor="#cc2366" />
+          <stop offset="100%" stopColor="#bc1888" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#igGrad)" />
+      <rect x="7.5" y="7.5" width="17" height="17" rx="5" fill="none" stroke="#ffffff" strokeWidth="2.1" />
+      <circle cx="16" cy="16" r="4.1" fill="none" stroke="#ffffff" strokeWidth="2.1" />
+      <circle cx="21.3" cy="10.7" r="1.2" fill="#ffffff" />
+    </svg>
+  );
+}
+
+function LinkedInLogo() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="2" y="2" width="28" height="28" rx="6" fill="#0A66C2" />
+      <circle cx="9.6" cy="10" r="2" fill="#ffffff" />
+      <rect x="7.9" y="13.5" width="3.4" height="10.5" fill="#ffffff" />
+      <path
+        fill="#ffffff"
+        d="M14.2 13.5h3.2v1.5h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.2 2.3 4.2 5.3V24h-3.4v-4.9c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6V24h-3.4V13.5z"
+      />
+    </svg>
+  );
+}
+
+function FacebookLogo() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" fill="#1877F2" />
+      <path
+        fill="#ffffff"
+        d="M18.1 26v-9.1h3l.5-3.6h-3.5v-2.3c0-1 .3-1.8 1.8-1.8h1.9V6c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.6h-3.1v3.6h3.1V26h3.8z"
+      />
     </svg>
   );
 }
@@ -80,12 +125,12 @@ export default function Header({ onOpenSearch }) {
   );
 
   const socialItems = [
-    { name: 'WhatsApp', href: `https://wa.me/91${COLLEGE_INFO.contact.phonePrimary}`, icon: <WhatsAppIcon /> },
-    { name: 'YouTube', href: null, icon: <Youtube size={14} aria-hidden="true" /> },
-    { name: 'X (Twitter)', href: null, icon: <XIcon /> },
-    { name: 'Instagram', href: null, icon: <Instagram size={14} aria-hidden="true" /> },
-    { name: 'LinkedIn', href: null, icon: <Linkedin size={14} aria-hidden="true" /> },
-    { name: 'Facebook', href: null, icon: <Facebook size={14} aria-hidden="true" /> },
+    { name: 'WhatsApp', href: `https://wa.me/91${COLLEGE_INFO.contact.phonePrimary}`, icon: <WhatsAppLogo /> },
+    { name: 'YouTube', href: 'https://www.youtube.com', icon: <YouTubeLogo /> },
+    { name: 'X (Twitter)', href: 'https://x.com', icon: <XLogo /> },
+    { name: 'Instagram', href: 'https://www.instagram.com', icon: <InstagramLogo /> },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com', icon: <LinkedInLogo /> },
+    { name: 'Facebook', href: 'https://www.facebook.com', icon: <FacebookLogo /> },
   ];
 
   return (
@@ -117,32 +162,19 @@ export default function Header({ onOpenSearch }) {
 
           <div className="header-topbar__right">
             <div className="header-topbar__socials" aria-label="Social media">
-              {socialItems.map((item) =>
-                item.href ? (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="header-topbar__social-link"
-                    title={item.name}
-                    aria-label={item.name}
-                  >
-                    {item.icon}
-                  </a>
-                ) : (
-                  <button
-                    key={item.name}
-                    type="button"
-                    className="header-topbar__social-link"
-                    title={`${item.name} — Link Coming Soon`}
-                    aria-label={`${item.name} (Link Coming Soon)`}
-                    onClick={(e) => e.preventDefault()}
-                  >
-                    {item.icon}
-                  </button>
-                )
-              )}
+              {socialItems.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="header-topbar__social-link"
+                  title={item.name}
+                  aria-label={item.name}
+                >
+                  {item.icon}
+                </a>
+              ))}
             </div>
 
             <span className="header-topbar__sep header-topbar__sep--hide-sm" aria-hidden="true">|</span>

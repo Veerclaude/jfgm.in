@@ -71,19 +71,15 @@
   height: 24px;
   border-radius: 50%;
   background: transparent;
-  border: 1px solid rgba(232, 184, 46, 0.34);
-  color: #f7e9c6;
+  border: none;
   padding: 0;
   cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease,
-    transform 150ms ease;
+  transition: transform 160ms ease, filter 160ms ease;
 }
 
 .header-topbar__social-link:hover {
-  color: #f6dc82;
-  border-color: #e8b82e;
-  background-color: rgba(232, 184, 46, 0.14);
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.1);
+  filter: brightness(1.08);
 }
 
 .institutional-header {
@@ -249,12 +245,15 @@
   11.67% {
     transform: rotateY(180deg);
   }
+
   50% {
     transform: rotateY(180deg);
   }
+
   61.67% {
     transform: rotateY(360deg);
   }
+
   100% {
     transform: rotateY(360deg);
   }
