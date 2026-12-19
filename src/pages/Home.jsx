@@ -114,28 +114,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 1. Director's Message */}
-      <LeadershipMessageSection
-        id="director-heading"
-        eyebrow="FROM THE DESK OF DIRECTOR"
-        title={lang === 'hi' ? 'निदेशक का संदेश' : "Director's Message"}
-        tinted
-        photoSrc={directorPlaceholder}
-        photoAlt="Director photograph placeholder"
-        person={COLLEGE_INFO.director}
-        readMorePath="/administration/director-message"
-      />
-
-      {/* 2. Manager's Message */}
+      {/* 1. Manager's Message */}
       <LeadershipMessageSection
         id="manager-heading"
         eyebrow="FROM THE DESK OF MANAGER"
         title={lang === 'hi' ? 'प्रबंधक का संदेश' : "Manager's Message"}
-        tinted={false}
+        tinted
         photoSrc={managerPhoto}
         photoAlt={`Portrait of ${COLLEGE_INFO.manager.name}, Manager`}
         person={COLLEGE_INFO.manager}
         readMorePath="/administration/manager-message"
+      />
+
+      {/* 2. Director's Message */}
+      <LeadershipMessageSection
+        id="director-heading"
+        eyebrow="FROM THE DESK OF DIRECTOR"
+        title={lang === 'hi' ? 'निदेशक का संदेश' : "Director's Message"}
+        tinted={false}
+        photoSrc={directorPlaceholder}
+        photoAlt="Director photograph placeholder"
+        person={COLLEGE_INFO.director}
+        readMorePath="/administration/director-message"
       />
 
       {/* 3. Principal's Message */}

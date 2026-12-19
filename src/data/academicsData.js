@@ -48,11 +48,11 @@ export const FACULTY_DIRECTORY = [
   },
   {
     sno: 5,
-    name: 'Mr. Mo. Mohsin',
+    name: 'Dr. Vivek Kumar Yadav',
     designation: 'Assistant Professor',
-    department: 'Department of Chemistry',
+    department: 'Department of Botany',
     category: 'Science',
-    departmentSlug: 'chemistry',
+    departmentSlug: 'botany',
     isAcademicFaculty: true,
   },
   {
@@ -66,11 +66,11 @@ export const FACULTY_DIRECTORY = [
   },
   {
     sno: 7,
-    name: 'Dr. Vivek Kumar Yadav',
+    name: 'Mr. Mo. Mohsin',
     designation: 'Assistant Professor',
-    department: 'Department of Botany',
+    department: 'Department of Chemistry',
     category: 'Science',
-    departmentSlug: 'botany',
+    departmentSlug: 'chemistry',
     isAcademicFaculty: true,
   },
   {
