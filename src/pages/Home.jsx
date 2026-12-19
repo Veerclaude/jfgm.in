@@ -401,18 +401,30 @@ export default function Home() {
                   <Phone size={18} aria-hidden="true" />
                   <div>
                     <strong>Official Phone</strong>
-                    <a href={`tel:+91${COLLEGE_INFO.contact.phonePrimary}`}>
-                      {COLLEGE_INFO.contact.phonePrimary}
-                    </a>
+                    <span>
+                      <a href={`tel:+91${COLLEGE_INFO.contact.phonePrimary}`}>
+                        {COLLEGE_INFO.contact.phonePrimary}
+                      </a>
+                      {' / '}
+                      <a href={`tel:+91${COLLEGE_INFO.contact.phoneOffice}`}>
+                        {COLLEGE_INFO.contact.phoneOffice}
+                      </a>
+                    </span>
                   </div>
                 </li>
                 <li>
                   <Mail size={18} aria-hidden="true" />
                   <div>
                     <strong>Official Email</strong>
-                    <a href={`mailto:${COLLEGE_INFO.contact.emailOfficial}`}>
-                      {COLLEGE_INFO.contact.emailOfficial}
-                    </a>
+                    <span>
+                      <a href={`mailto:${COLLEGE_INFO.contact.emailOfficial}`}>
+                        {COLLEGE_INFO.contact.emailOfficial}
+                      </a>
+                      {' / '}
+                      <a href={`mailto:${COLLEGE_INFO.contact.emailPrincipal}`}>
+                        {COLLEGE_INFO.contact.emailPrincipal}
+                      </a>
+                    </span>
                   </div>
                 </li>
                 <li>

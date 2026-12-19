@@ -49,11 +49,19 @@ export default function Contact() {
             <a href={`tel:+91${COLLEGE_INFO.contact.phonePrimary}`}>
               {COLLEGE_INFO.contact.phonePrimary}
             </a>
+            {' / '}
+            <a href={`tel:+91${COLLEGE_INFO.contact.phoneOffice}`}>
+              {COLLEGE_INFO.contact.phoneOffice}
+            </a>
           </p>
           <p style={{ marginBottom: 6 }}>
             <strong>Email:</strong>{' '}
             <a href={`mailto:${COLLEGE_INFO.contact.emailOfficial}`}>
               {COLLEGE_INFO.contact.emailOfficial}
+            </a>
+            {' / '}
+            <a href={`mailto:${COLLEGE_INFO.contact.emailPrincipal}`}>
+              {COLLEGE_INFO.contact.emailPrincipal}
             </a>
           </p>
           <p style={{ marginBottom: 0, display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.86rem' }}>

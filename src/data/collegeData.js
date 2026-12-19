@@ -29,9 +29,9 @@ export const COLLEGE_INFO = {
   naacGrade: 'Verified — Institutional Readiness & IQAC Active',
   contact: {
     phonePrimary: '6386507660',
-    phoneOffice: '6386507660',
+    phoneOffice: '6394195017',
     emailOfficial: 'jfgmahavidyalay@gmail.com',
-    emailPrincipal: '[Principal Office Email — To Be Updated]',
+    emailPrincipal: 'draloksir@gmail.com',
     officeHours: 'Monday to Saturday, 10:00 AM to 05:00 PM',
     mapQuery: 'Jamuna devi phool kunwari balika Mahavidhalay Chak Hanuman Unnao',
     mapEmbedUrl:

@@ -113,15 +113,27 @@ export default function Footer() {
             <div className="footer-contact-list">
               <p>
                 <Phone size={14} aria-hidden="true" />
-                <a href={`tel:+91${COLLEGE_INFO.contact.phonePrimary}`}>
-                  {COLLEGE_INFO.contact.phonePrimary}
-                </a>
+                <span>
+                  <a href={`tel:+91${COLLEGE_INFO.contact.phonePrimary}`}>
+                    {COLLEGE_INFO.contact.phonePrimary}
+                  </a>
+                  {' / '}
+                  <a href={`tel:+91${COLLEGE_INFO.contact.phoneOffice}`}>
+                    {COLLEGE_INFO.contact.phoneOffice}
+                  </a>
+                </span>
               </p>
               <p>
                 <Mail size={14} aria-hidden="true" />
-                <a href={`mailto:${COLLEGE_INFO.contact.emailOfficial}`}>
-                  {COLLEGE_INFO.contact.emailOfficial}
-                </a>
+                <span>
+                  <a href={`mailto:${COLLEGE_INFO.contact.emailOfficial}`}>
+                    {COLLEGE_INFO.contact.emailOfficial}
+                  </a>
+                  {' / '}
+                  <a href={`mailto:${COLLEGE_INFO.contact.emailPrincipal}`}>
+                    {COLLEGE_INFO.contact.emailPrincipal}
+                  </a>
+                </span>
               </p>
             </div>
 
