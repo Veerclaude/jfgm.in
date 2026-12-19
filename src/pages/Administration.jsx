@@ -176,7 +176,7 @@ export function GoverningBodyPage() {
     { sno: 1, role: 'Chairperson / President', name: 'Mr. Umashankar (Director)', category: 'Management Representative' },
     { sno: 2, role: 'Secretary / Manager', name: 'Mr. Neeraj Kumar Tripathi', category: 'Management Representative' },
     { sno: 3, role: 'Principal (Ex-Officio Member Secretary)', name: 'Dr. Alok Kumar', category: 'College Administration' },
-    { sno: 4, role: 'University Nominee', name: 'Dr. Alok Kumar', category: 'Affiliating University' },
+    { sno: 4, role: 'University Nominee', name: 'Dr. Sovit Kumar', category: 'Affiliating University' },
     {
       sno: 5,
       role: 'Senior Faculty Representatives',
@@ -231,7 +231,7 @@ export function AdministrativeStaffPage() {
 
   const staffRows = [
     { role: 'Head Clerk / Office Superintendent', name: 'Mr. Neeraj Mishra', desk: 'General Administration & Correspondence' },
-    { role: 'Accounts & Fee Desk', name: 'Dr. Alok Kumar', desk: 'Fee Receipts & Scholarship Verification' },
+    { role: 'Accounts & Fee Desk', name: 'Akanksha Gupta', desk: 'Fee Receipts & Scholarship Verification' },
     { role: 'Admission & Student Record Clerk', name: 'Mr. Mo. Mohsin', desk: 'Admissions, TC, and Enrollment Records' },
     { role: 'Library Assistant', name: 'Mr. Jitendra Kumar', desk: 'Book Issue / Reading Room Operations' },
     { role: 'Laboratory Assistant', name: 'Mr. Jitendra Kumar', desk: 'Science Practical Support & Maintenance' },
